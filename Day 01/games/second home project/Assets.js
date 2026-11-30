@@ -144,26 +144,26 @@ class Assets {
         new Vector2(30, 70)
     ]
 
-    static square = [
-        new Vector2(0, 0),
-        new Vector2(120, 0),
-        new Vector2(120, 120),
-        new Vector2(0, 120)
+    static square  = [
+      new Vector2(1, 1),
+      new Vector2(-1, 1),
+      new Vector2(-1, -1),
+      new Vector2(1, -1)
     ]
     // Not really rounded, but good enough
     static roundedSquare = [
-        new Vector2(0, 40),
-        new Vector2(10, 10),
-        new Vector2(40, 0),
-        new Vector2(160, 0),
-        new Vector2(190, 10),
-        new Vector2(200, 40),
-        new Vector2(200, 160),
-        new Vector2(190, 190),
-        new Vector2(160, 200),
-        new Vector2(40, 200),
-        new Vector2(10, 190),
-        new Vector2(0, 160)
+        new Vector2(0-50, 40-50),
+        new Vector2(10-50, 10-50),
+        new Vector2(40-50, 0-50),
+        new Vector2(160-50, 0-50),
+        new Vector2(190-50, 10-50),
+        new Vector2(200-50, 40-50),
+        new Vector2(200-50, 160-50),
+        new Vector2(190-50, 190-50),
+        new Vector2(160-50, 200-50),
+        new Vector2(40-50, 200-50),
+        new Vector2(10-50, 190-50),
+        new Vector2(0-50, 160-50)
     ]
     static rectangle = [
         new Vector2(0, 0),

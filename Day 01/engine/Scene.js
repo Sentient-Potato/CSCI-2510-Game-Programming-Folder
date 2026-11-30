@@ -106,17 +106,17 @@ class Scene {
 
     draw(ctx) {
         ctx.fillStyle = Camera.main.backgroundColor
-        ctx.fillRect(0,0, Engine.canvas.width, Engine.canvas.height)
+        ctx.fillRect(0, 0, Engine.canvas.width, Engine.canvas.height)
 
         Engine.letterBoxingWidth = 0
         Engine.letterBoxingHeight = 0
-        if(Engine.aspectRatio) {
+        if(Engine.aspectRatio){
             const currentAspectRatio = Engine.canvas.width/Engine.canvas.height
             if(Engine.aspectRatio > currentAspectRatio){
                 const maxHeight = Engine.canvas.width/Engine.aspectRatio
                 Engine.letterBoxingHeight = Engine.canvas.height - maxHeight
             }
-            else {
+            else{
                 const maxWidth = Engine.aspectRatio * Engine.canvas.height
                 Engine.letterBoxingWidth = Engine.canvas.width - maxWidth
             }
@@ -146,21 +146,22 @@ class Scene {
         // Engine.letterBoxingHeight = 100
         // Engine.letterBoxingWidth = 100
 
-        // Draw letter boxing
+        //Draw letter boxing
         ctx.fillStyle = "black"
         ctx.fillRect(0, 0, Engine.canvas.width, Engine.letterBoxingHeight/2)
         ctx.fillRect(0, Engine.canvas.height - Engine.letterBoxingHeight/2, Engine.canvas.width, Engine.letterBoxingHeight/2)
 
         ctx.fillRect(0, 0, Engine.letterBoxingWidth/2, Engine.canvas.height)
         ctx.fillRect(Engine.canvas.width - Engine.letterBoxingWidth/2, 0, Engine.letterBoxingWidth/2, Engine.canvas.height)
-
-        // UI Layer
-        for(const gameObject of this.gameObjects.filter(go=>go.layer == "UI")) {
+        
+        //UI Layer
+        //ctx.translate(0, Engine.letterBoxingHeight/2)
+        for (const gameObject of this.gameObjects.filter(go => go.layer == "UI")) {
             gameObject.draw(ctx)
         }
-
     }
 }
+
 
 function instantiate(gameObject, position = new Vector2 (0,0), rotation = 0){
     return SceneManager.currentScene.instantiate(gameObject, position, rotation)

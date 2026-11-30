@@ -1,7 +1,7 @@
 class Settings {
     static layers = ["background", "lasers", "power-ups", "ships", "boss", "UI", "menu"]
     static collisionLayers = [["lasers", "ships"], ["lasers", "boss"], ["power-ups", "ships"]]
-    static aspectRatio = 16/9
+    static aspectRatio = 16/10
     static cameraWidthInWorldSpace = 1250
 
 /*
