@@ -183,23 +183,23 @@ class Assets {
         new Vector2(0, 48)
     ]
 
-    static roundSquare = [
-        new Vector2(-32, -16),
-        new Vector2(-30, -24),
-        new Vector2(-24, -30),
-        new Vector2(-16, -32),
-        new Vector2(16, -32),
-        new Vector2(24, -30),
-        new Vector2(30, -24),
-        new Vector2(32, -16),
-        new Vector2(32, 16),
-        new Vector2(30, 24),
-        new Vector2(24, 30),
-        new Vector2(16, 32),
-        new Vector2(-16, 32),
-        new Vector2(-24, 30),
-        new Vector2(-30, 24),
-        new Vector2(-32, 16)
+    static skullEye = [
+        new Vector2(-16, -8),
+        new Vector2(-15, -12),
+        new Vector2(-12, -15),
+        new Vector2(-8, -16),
+        new Vector2(8, -16),
+        new Vector2(12, -15),
+        new Vector2(15, -12),
+        new Vector2(16, -8),
+        new Vector2(16, 8),
+        new Vector2(15, 12),
+        new Vector2(12, 15),
+        new Vector2(8, 16),
+        new Vector2(-8, 16),
+        new Vector2(-12, 15),
+        new Vector2(-15, 12),
+        new Vector2(-16, 8)
     ]
 
     static skullNose = [
