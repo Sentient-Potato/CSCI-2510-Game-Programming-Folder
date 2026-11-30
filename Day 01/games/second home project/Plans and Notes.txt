@@ -16,10 +16,10 @@ Done:
 
 
 [!] TO-DO LIST [!]
-- Anchor boss health bar
-- Anchor player health
-- Anchor points
-- Anchor power-up slot 
+- Anchor boss health bar ✅
+- Anchor player health ✅
+- Anchor points ✅
+- Anchor power-up slot ✅
 - Create basic opening screen
 - Create basic closing/death screen
 - Establish world area for object pooling

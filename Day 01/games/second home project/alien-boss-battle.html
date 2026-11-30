@@ -40,8 +40,6 @@
 
         <script src = "./utils/ObjectPooler.js"></script>
 
-        <script src = "./scenes/GenericLevel.js"></script>
-
         <script src = "./components/EnemyLaserController.js"></script>
         <script src = "./components/EnemyController.js"></script>
         <script src = "./components/Health.js"></script>
@@ -53,6 +51,8 @@
         <script src = "./components/LaserController.js"></script>
         <script src = "./components/BossController.js"></script>
         <script src = "./components/BossHealthBarController.js"></script>
+        <script src = "./components/PowerUpController.js"></script>
+        <script src = "./components/OpeningSceneController.js"></script>
         
         <script src = "./gameObjects/BossGameObject.js"></script>
         <script src = "./gameObjects/BossHealthBarGameObject.js"></script>
@@ -65,6 +65,10 @@
         <script src = "./gameObjects/PlayerIconHeartGameObject.js"></script>
         <script src = "./gameObjects/PointsGameObject.js"></script>
         <script src = "./gameObjects/PowerUpSlotGameObject.js"></script>
+        <script src = "./gameObjects/PowerUpGameObject.js"></script>
+
+        <script src = "./scenes/GenericLevel.js"></script>
+        <script src = "./scenes/OpeningScene.js"></script>
 
         <script src = "./Globals.js"></script>
         <script src = "./Assets.js"></script>
@@ -72,10 +76,8 @@
 
         <script>
 
-            Engine.start(GenericLevel, Settings)
+            Engine.start(OpeningScene, Settings)
             
         </script>
-<script src="gameObjects/PowerUpGameObject.js"></script>
-<script src="components/PowerUpController.js"></script>
 </body>
 </html>

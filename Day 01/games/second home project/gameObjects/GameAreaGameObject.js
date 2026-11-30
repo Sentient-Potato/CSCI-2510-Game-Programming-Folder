@@ -2,7 +2,7 @@
 class GameAreaGameObject extends GameObject {
     constructor() {
         super("Arena", ["Temporary", "Background", "Arena"], "background")
-        this.addComponent(new Polygon(), {fillStyle: "#210535", points:Assets.arena})
+        this.addComponent(new Polygon(), {fillStyle: "#150421", points:Assets.arena})
     }
 }
 
