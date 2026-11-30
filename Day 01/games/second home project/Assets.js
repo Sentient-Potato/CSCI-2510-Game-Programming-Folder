@@ -157,4 +157,55 @@ class Assets {
         new Vector2(1000, 80),
         new Vector2(0, 80)
     ]
+
+    static skull = [
+        new Vector2(0, 16),
+        new Vector2(8, 4),
+        new Vector2(20, 0),
+        new Vector2(52, 0),
+        new Vector2(64, 4),
+        new Vector2(72, 16),
+        new Vector2(72, 48),
+        new Vector2(64, 56),
+        new Vector2(56, 60),
+        new Vector2(56, 76),
+        new Vector2(48, 80),
+        new Vector2(48, 68),
+        new Vector2(40, 68),
+        new Vector2(40, 80),
+        new Vector2(32, 80),
+        new Vector2(32, 68),
+        new Vector2(24, 68),
+        new Vector2(24, 80),
+        new Vector2(16, 76),
+        new Vector2(16, 60),
+        new Vector2(8, 56),
+        new Vector2(0, 48)
+    ]
+
+    static roundSquare = [
+        new Vector2(-32, -16),
+        new Vector2(-30, -24),
+        new Vector2(-24, -30),
+        new Vector2(-16, -32),
+        new Vector2(16, -32),
+        new Vector2(24, -30),
+        new Vector2(30, -24),
+        new Vector2(32, -16),
+        new Vector2(32, 16),
+        new Vector2(30, 24),
+        new Vector2(24, 30),
+        new Vector2(16, 32),
+        new Vector2(-16, 32),
+        new Vector2(-24, 30),
+        new Vector2(-30, 24),
+        new Vector2(-32, 16)
+    ]
+
+    static skullNose = [
+        new Vector2(-8, 8),
+        new Vector2(0, -8),
+        new Vector2(8, 8),
+        new Vector2(0, 4)
+    ]
 }
