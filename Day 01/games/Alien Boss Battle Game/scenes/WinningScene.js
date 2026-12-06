@@ -18,9 +18,10 @@ class WinningScene extends Scene{
         restartGameInstructions.transform.offsetLowerRight = new Vector2(2, 2)
         this.instantiate(restartGameInstructions)
 
-        const debugSceneController = new GameObject("DEBUG Scene Controller", [], "UI")
-        debugSceneController.addComponent(new DEBUGSceneController())
-        this.instantiate(debugSceneController)
+        // const debugSceneController = new GameObject("DEBUG Scene Controller", [], "UI")
+        // debugSceneController.addComponent(new DEBUGController())
+        // this.instantiate(debugSceneController)
+        this.instantiate(new DEBUGGameObject())
         
         // const star = new GameObject("Star", [], "UI")
         // star.addComponent(new Polygon(), {fillStyle:"gold", points: Assets.star})
@@ -30,8 +31,9 @@ class WinningScene extends Scene{
         const star = new RectGameObject("Star", [], "UI")
         star.addComponent(new Polygon(), {fillStyle: "gold", points: Assets.star})
         star.transform.useLetterBoxing = true
-        star.transform.anchorMin = new Vector2(0, 0)
-        star.transform.offsetLowerRight = new Vector2(2, 2)
+        star.transform.anchorMin = new Vector2(0.5, 0.5)
+        star.transform.anchorMax = new Vector2(0.5, 0.5)
+        star.transform.offsetLowerRight = new Vector2(8, 8)
         this.instantiate(star)
     }
 }

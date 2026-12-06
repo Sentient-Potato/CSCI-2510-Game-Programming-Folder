@@ -43,8 +43,9 @@ class OpeningScene extends Scene{
         openingSceneControllerGameObject.addComponent(new OpeningSceneController())
         this.instantiate(openingSceneControllerGameObject)
 
-        const debugSceneController = new GameObject("DEBUG Scene Controller", [], "UI")
-        debugSceneController.addComponent(new DEBUGSceneController())
-        this.instantiate(debugSceneController)
+        // const debugSceneController = new GameObject("DEBUG Scene Controller", [], "UI")
+        // debugSceneController.addComponent(new DEBUGController())
+        // this.instantiate(debugSceneController)
+        this.instantiate(new DEBUGGameObject())
     }
 }

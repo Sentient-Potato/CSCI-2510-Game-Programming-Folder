@@ -41,9 +41,10 @@ class GenericLevel extends Scene {
         pointsGameObject.transform.offsetUpperLeft = new Vector2(65, 135)
         pointsGameObject.transform.offsetLowerRight = new Vector2(66.5, 136.5)
 
-        const debugSceneController = new GameObject("DEBUG Scene Controller", [], "UI")
-        debugSceneController.addComponent(new DEBUGSceneController())
-        this.instantiate(debugSceneController)
+        // const debugSceneController = new GameObject("DEBUG Scene Controller", [], "UI")
+        // debugSceneController.addComponent(new DEBUGController())
+        // this.instantiate(debugSceneController)
+        this.instantiate(new DEBUGGameObject())
     }
 }
 

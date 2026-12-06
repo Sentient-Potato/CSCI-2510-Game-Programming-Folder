@@ -1,4 +1,4 @@
-class DEBUGSceneController extends Component{
+class DEBUGController extends Component{
     update(){
         if (Input.keysDownThisFrame.includes("Digit1")) {
             SceneManager.nextScene = WinningScene
@@ -14,16 +14,3 @@ class DEBUGSceneController extends Component{
         }
     }
 }
-
-/*
-class OpeningSceneController extends Component{
-    start(){
-
-    }
-    update(){
-        if (Input.keysDownThisFrame.includes("Space")) {
-            SceneManager.nextScene = GenericLevel
-        }
-    }
-}
-*/

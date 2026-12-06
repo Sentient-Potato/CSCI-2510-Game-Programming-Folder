@@ -20,8 +20,8 @@ class GameOverScene extends Scene{
         const skullIcon = new RectGameObject("Skull Base", [], "UI")
         skullIcon.addComponent(new Polygon(), {fillStyle: "white", points: Assets.skull})
         skullIcon.transform.useLetterBoxing = true
-        skullIcon.transform.anchorMin = new Vector2(0.407, 0.45)
-        skullIcon.transform.anchorMax = new Vector2(0.407, 0.45)
+        skullIcon.transform.anchorMin = new Vector2(0.43, 0.45)
+        skullIcon.transform.anchorMax = new Vector2(0.43, 0.45)
         skullIcon.transform.offsetUpperLeft = new Vector2(-3, -3)
         skullIcon.transform.offsetLowerRight = new Vector2(3, 3)
         this.instantiate(skullIcon)
@@ -51,8 +51,9 @@ class GameOverScene extends Scene{
         gameOverSceneController.addComponent(new GameOverSceneController())
         this.instantiate(gameOverSceneController)
         
-        const debugSceneController = new GameObject("DEBUG Scene Controller", [], "UI")
-        debugSceneController.addComponent(new DEBUGSceneController())
-        this.instantiate(debugSceneController)
+        // const debugSceneController = new GameObject("DEBUG Scene Controller", [], "UI")
+        // debugSceneController.addComponent(new DEBUGController())
+        // this.instantiate(debugSceneController)
+        this.instantiate(new DEBUGGameObject())
     }
 }
