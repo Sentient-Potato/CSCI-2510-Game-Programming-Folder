@@ -7,7 +7,6 @@ class GameOverScene extends Scene{
         gameOverText.transform.anchorMin = new Vector2(0.5, 0.25)
         gameOverText.transform.anchorMax = new Vector2(0.5, 0.25)
         gameOverText.transform.offsetLowerRight = new Vector2(3, 3)
-        gameOverText.transform.useLetterBoxing = true
         this.instantiate(gameOverText)
 
         const restartGameInstructions = new RectGameObject("Restart Game Instructions", [], "UI")
@@ -16,7 +15,6 @@ class GameOverScene extends Scene{
         restartGameInstructions.transform.anchorMin = new Vector2(0.5, 0.3)
         restartGameInstructions.transform.anchorMax = new Vector2(0.5, 0.3)
         restartGameInstructions.transform.offsetLowerRight = new Vector2(2, 2)
-        restartGameInstructions.transform.useLetterBoxing = true
         this.instantiate(restartGameInstructions)
 
         const skullIcon = new RectGameObject("Skull Base", [], "UI")

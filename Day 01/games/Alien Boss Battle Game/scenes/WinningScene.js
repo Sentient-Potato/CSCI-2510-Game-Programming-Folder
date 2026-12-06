@@ -8,7 +8,6 @@ class WinningScene extends Scene{
         gameWonText.transform.anchorMin = new Vector2(0.5, 0.25)
         gameWonText.transform.anchorMax = new Vector2(0.5, 0.25)
         gameWonText.transform.offsetLowerRight = new Vector2(3, 3)
-        gameWonText.transform.useLetterBoxing = true
         this.instantiate(gameWonText)
 
         const restartGameInstructions = new RectGameObject("Restart Game Instructions", [], "UI")
@@ -17,11 +16,22 @@ class WinningScene extends Scene{
         restartGameInstructions.transform.anchorMin = new Vector2(0.5, 0.3)
         restartGameInstructions.transform.anchorMax = new Vector2(0.5, 0.3)
         restartGameInstructions.transform.offsetLowerRight = new Vector2(2, 2)
-        restartGameInstructions.transform.useLetterBoxing = true
         this.instantiate(restartGameInstructions)
 
         const debugSceneController = new GameObject("DEBUG Scene Controller", [], "UI")
         debugSceneController.addComponent(new DEBUGSceneController())
         this.instantiate(debugSceneController)
+        
+        // const star = new GameObject("Star", [], "UI")
+        // star.addComponent(new Polygon(), {fillStyle:"gold", points: Assets.star})
+        // star.transform.scale = new Vector2(3, 3)
+        // this.instantiate(star)
+
+        const star = new RectGameObject("Star", [], "UI")
+        star.addComponent(new Polygon(), {fillStyle: "gold", points: Assets.star})
+        star.transform.useLetterBoxing = true
+        star.transform.anchorMin = new Vector2(0, 0)
+        star.transform.offsetLowerRight = new Vector2(2, 2)
+        this.instantiate(star)
     }
 }

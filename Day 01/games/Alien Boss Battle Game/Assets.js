@@ -132,16 +132,16 @@ class Assets {
     ]
 
     static star = [
-        new Vector2(0, 40),
-        new Vector2(40, 40),
-        new Vector2(60, 0),
-        new Vector2(80, 40),
-        new Vector2(120, 40),
-        new Vector2(90, 70),
-        new Vector2(100, 110),
-        new Vector2(60, 90),
-        new Vector2(20, 110),
-        new Vector2(30, 70)
+        new Vector2(0, -30),
+        new Vector2(8, -8),
+        new Vector2(32, -8),
+        new Vector2(13, 6),
+        new Vector2(20, 30),
+        new Vector2(0, 16),
+        new Vector2(-20, 30),
+        new Vector2(-13, 6),
+        new Vector2(-32, -8),
+        new Vector2(-8, -8)
     ]
 
     static square  = [
@@ -209,5 +209,3 @@ class Assets {
         new Vector2(0, 4)
     ]
 }
-
-// M 120 60 L 280 60 L 280 80 L 310 90 L 320 120 L 320 200 L 310 230 L 280 240 L 280 220 L 300 210 L 300 110 L 280 100 L 280 260 L 260 280 L 240 300 L 210 310 L 210 320 L 280 330 L 280 340 L 120 340 L 120 330 L 190 320 L 190 310 L 160 300 L 140 280 L 120 260 L 120 240 L 90 230 L 80 200 L 80 120 L 100 90 L 120 80 L 120 100 L 100 110 L 100 210 L 120 220
