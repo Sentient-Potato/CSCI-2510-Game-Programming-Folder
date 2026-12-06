@@ -1,5 +1,7 @@
 class LaserController extends Component{
+    timer = 0
     update(){
+        this.timer += Time.deltaTime
         this.transform.position.y -= Time.deltaTime * 120
 
         if(this.transform.position.y < 50){
@@ -26,5 +28,9 @@ class LaserController extends Component{
                 }
             }
         }
+    }
+
+    blink() {
+
     }
 }

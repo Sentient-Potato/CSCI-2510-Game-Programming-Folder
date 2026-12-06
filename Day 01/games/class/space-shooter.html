@@ -16,78 +16,85 @@
 
         </canvas>
 
-        <script src = "../../engine/Component.js"></script>
-        <script src = "../../engine/Engine.js"></script>
-        <script src = "../../engine/GameObject.js"></script>
-        <script src = "../../engine/Input.js"></script>
-        <script src = "../../engine/Scene.js"></script>
-        <script src = "../../engine/SceneManager.js"></script>
-        <script src = "../../engine/Time.js"></script>
-        <script src = "../../engine/Vector2.js"></script>
-        <script src = "../../engine/Collisions.js"></script>
+    <script src="../../engine/Vector2.js"></script>
+    <script src="../../engine/Input.js"></script>
+    <script src="../../engine/Engine.js"></script>
+    <script src="../../engine/Component.js"></script>
+    <script src="../../engine/GameObject.js"></script>
+    <script src="../../engine/Scene.js"></script>
+    <script src="../../engine/SceneManager.js"></script>
+    <script src="../../engine/Collisions.js"></script>
+    <script src="../../engine/RectGameObject.js"></script>
 
-        <script src = "../../engine/components/Camera.js"></script>
-        <script src = "../../engine/components/Collider.js"></script>
-        <script src = "../../engine/components/MultiLineTextLabel.js"></script>
-        <script src = "../../engine/components/Polygon.js"></script>
-        <script src = "../../engine/components/TextLabel.js"></script>
-        <script src = "../../engine/components/Transform.js"></script>
-        <script src="../../engine/components/RigidBody.js"></script>
+    <script src="../../engine/Time.js"></script>
 
-        <script src = "./scenes/GenericLevel.js"></script>
-        <script src = "./scenes/Level01.js"></script>
-        <script src = "./scenes/Level02.js"></script>
+    <script src="../../engine/components/Transform.js"></script>
+    <script src="../../engine/components/Polygon.js"></script>
+    <script src="../../engine/components/TextLabel.js"></script>
+    <script src="../../engine/components/Camera.js"></script>
+    <script src="../../engine/components/MultiLineTextLabel.js"></script>
+    <script src="../../engine/components/Collider.js"></script>
+    <script src="../../engine/components/RigidBody.js"></script>
+    <script src="../../engine/components/RectTransform.js"></script>
+    <script src="../../engine/components/BehaviorTree.js"></script>
 
-        <script src = "./components/UpdateComponent.js"></script>
-        <script src = "./components/LevelController.js"></script>
-        <script src = "./components/LaserController.js"></script>
-        <script src = "./components/EnemyController.js"></script>
-        <script src = "./components/PointsController.js"></script>
-        <script src = "./components/SceneTimerController.js"></script>
-        <script src = "./components/Health.js"></script>
-        
-        <script src = "./gameObjects/LaserGameObject.js"></script>
-        <script src = "./gameObjects/HelperGameObject.js"></script>
-        <script src = "./gameObjects/LevelControllerGameObject.js"></script>
-        <script src = "./gameObjects/MainGameObject.js"></script>
-        <script src = "./gameObjects/EnemyGameObject.js"></script>
-        <script src = "./gameObjects/PointsGameObject.js"></script>
-        <script src = "./gameObjects/SceneTimerGameObject.js"></script>
 
-        <script src = "./Assets.js"></script>
-        <script src = "./Globals.js"></script>
-        <script src = "./Settings.js"></script>
+    <script src = "./scenes/GenericLevel.js"></script>
+    <script src = "./scenes/Level01.js"></script>
+    <script src = "./scenes/Level02.js"></script>
 
-        <script>
+    <script src = "./components/UpdateComponent.js"></script>
+    <script src = "./components/LevelController.js"></script>
+    <script src = "./components/LaserController.js"></script>
+    <script src = "./components/EnemyController.js"></script>
+    <script src = "./components/PointsController.js"></script>
+    <script src = "./components/SceneTimerController.js"></script>
+    <script src = "./components/Health.js"></script>
+    <script src = "./components/EnemyLaserController.js"></script>
 
-            Engine.start(Level01, Settings)
+    <script src = "./gameObjects/LaserGameObject.js"></script>
+    <script src = "./gameObjects/HelperGameObject.js"></script>
+    <script src = "./gameObjects/LevelControllerGameObject.js"></script>
+    <script src = "./gameObjects/MainGameObject.js"></script>
+    <script src = "./gameObjects/EnemyGameObject.js"></script>
+    <script src = "./gameObjects/PointsGameObject.js"></script>
+    <script src = "./gameObjects/SceneTimerGameObject.js"></script>
+    <script src = "./gameObjects/EnemyLaserGameObject.js"></script>
 
-            // Collision tests
-            let testingGameObject = new GameObject()
-            testingGameObject.addComponent(new Polygon(), {points: [
-                new Vector2(0, -1),
-                new Vector2(-1, 1),
-                new Vector2(1, 1),
-            ]})
+    <script src = "./Assets.js"></script>
+    <script src = "./Globals.js"></script>
+    <script src = "./Settings.js"></script>
 
-            let two = new GameObject()
-            two.addComponent(new Polygon(), {points: [
-                new Vector2(0, -1),
-                new Vector2(-1, 1),
-                new Vector2(1, 1),
-            ]})
+    <script>
+        Engine.start(Level01, Settings)
 
-            console.assert(Collisions.isCollisionPointPolygon(new Vector2(0, 0), testingGameObject))
-            console.assert(Collisions.isCollisionPointPolygon(new Vector2(0, 0.999), testingGameObject))
+        /*
+        // Collision tests
+        let testingGameObject = new GameObject()
+        testingGameObject.addComponent(new Polygon(), {points: [
+            new Vector2(0, -1),
+            new Vector2(-1, 1),
+            new Vector2(1, 1),
+        ]})
 
-            console.assert(!Collisions.isCollisionPointPolygon(new Vector2(10000, 10000), testingGameObject))
-            console.assert(!Collisions.isCollisionPointPolygon(new Vector2(0, 1.1), testingGameObject))
-            console.assert(!Collisions.isCollisionPointPolygon(new Vector2(0, -1.00001), testingGameObject))
+        let two = new GameObject()
+        two.addComponent(new Polygon(), {points: [
+            new Vector2(0, -1),
+            new Vector2(-1, 1),
+            new Vector2(1, 1),
+        ]})
 
-            console.assert(Collisions.isCollisionPointPolygonPolygon(testingGameObject, two))
-            two.transform.position = new Vector2(1000, 1000)
-            console.assert(!Collisions.isCollisionPointPolygonPolygon(testingGameObject, two))
-            
-        </script>
+        console.assert(Collisions.isCollisionPointPolygon(new Vector2(0, 0), testingGameObject))
+        console.assert(Collisions.isCollisionPointPolygon(new Vector2(0, 0.999), testingGameObject))
+
+        console.assert(!Collisions.isCollisionPointPolygon(new Vector2(10000, 10000), testingGameObject))
+        console.assert(!Collisions.isCollisionPointPolygon(new Vector2(0, 1.1), testingGameObject))
+        console.assert(!Collisions.isCollisionPointPolygon(new Vector2(0, -1.00001), testingGameObject))
+
+        console.assert(Collisions.isCollisionPointPolygonPolygon(testingGameObject, two))
+        two.transform.position = new Vector2(1000, 1000)
+        console.assert(!Collisions.isCollisionPointPolygonPolygon(testingGameObject, two))
+        */
+    </script>
     </body>
 </html>

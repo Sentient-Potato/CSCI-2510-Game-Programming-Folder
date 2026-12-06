@@ -1,12 +1,14 @@
 class LaserController extends Component{
-    direction = 1
-    speed = 120
-    targetTag = "Enemy"
-    damage = 1
+    start() {
+    this.direction = 1
+    this.speed = 120
+    this.targetTag = "Enemy"
+    this.damage = 1
 
-    hit = false
+    this.hit = false
 
-    isActive = true
+    this.isActive = true
+    }
 
     update(){
         if (!this.isActive) {
@@ -15,9 +17,6 @@ class LaserController extends Component{
 
         if (this.hit)
             return
-
-        // Try to set isActive to true in the gameObject file when the item is first created.
-        // If it doesn't work, come back here and try to activate it here.
 
         this.transform.position.x += Time.deltaTime * this.speed * this.direction
 
@@ -29,9 +28,9 @@ class LaserController extends Component{
 
     }
 
-    reset() {
-        this.isActive = false
-        this.hit = false
+    reset(obj) {
+        this.active = false
+        obj.transform.position = new Vector2(-1000, -1000)
     }
 
     onCollisionStay(other) {
@@ -71,3 +70,45 @@ class LaserController extends Component{
         }
     }
 }
+
+/*
+class squareObjectController extends Component{
+    start(){
+        this.randomCreateAttr = true
+        this.active = false
+        const SQUARE_POOL_SIZE = 5
+        this.pool = new ObjectPooler(() => {return this.createSquare()}, SQUARE_POOL_SIZE)
+        
+    }
+
+    update(){
+        if (Input.mouseButtonsDownThisFrame.includes(0)) {
+            console.log("Left mouse button has been clicked.")
+            const square = this.pool.get()
+
+            square.transform.position = this.mousePos()
+            this.randomColor(square)
+        }
+
+        if (Input.keysDownThisFrame.includes("Backspace")) {
+            console.log("Backspace has been pressed")
+            if (this.pool.active.length > 0) {
+                let square = this.pool.active[this.pool.active.length - 1]
+
+                this.pool.release(square)
+            }
+        }
+    }
+
+    createSquare() {
+        if (!this.randomCreateAttr) {
+            let square = instantiate(new squareGameObject(), new Vector2(-1000, -1000))
+            square.active = false
+            return square
+        }
+
+    reset(obj) {
+        this.active = false
+        obj.transform.position = new Vector2(-1000, -1000)
+    }
+*/
