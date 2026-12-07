@@ -1,5 +1,5 @@
 class LaserController extends Component{
-    pool = null
+    pool
     start() {
         this.direction = 1
         this.speed = 120
@@ -8,31 +8,29 @@ class LaserController extends Component{
 
         this.hit = false
 
-        this.isActive = false
+        this.active = false
     }
 
     update(){
-        if (!this.isActive || this.hit) {
+        if (!this.active || this.hit) {
             return
         }
 
         this.transform.position.x += Time.deltaTime * this.speed * this.direction
 
-        if(this.transform.position.x > Globals.maxXcoordinate || this.transform.position.x < 90){
-            //this.gameObject.destroy()
+        if(this.transform.position.x > Globals.maxXcoordinate - 20 || this.transform.position.x < 90){
             this.pool.release(this.gameObject)
         }
     }
 
-
     reset() {
         this.hit = false
-        this.isActive = false
+        this.active = false
         this.transform.position = new Vector2(-2000, -2000)
     }
 
     onCollisionStay(other) {
-        if (!this.isActive || this.hit) {
+        if (!this.active || this.hit) {
             return
         }
 

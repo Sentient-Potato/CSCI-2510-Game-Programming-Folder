@@ -56,7 +56,7 @@ class UpdateComponent extends Component {
             const laserController = laser.getComponent(LaserController)
 
             laserController.pool = this.pool
-            laserController.isActive = true
+            laserController.active = true
             laserController.hit = false
 
             laser.getComponent(Polygon).fillStyle = "lime"
