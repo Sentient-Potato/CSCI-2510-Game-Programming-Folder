@@ -4,10 +4,14 @@ class UpdateComponent extends Component {
     
     start() {
         this.timeSinceLastLaser = 0
+        this.laserBuffer = 0.25
+
+        const LASER_POOL_SIZE = 100
+
+        this.pool = new ObjectPooler(() => {return this.createLaser()}, LASER_POOL_SIZE)
     }
 
     update() {
-        this.timeSinceLastLaser += 1
 
         if(Input.keysDown.includes("ArrowRight") || Input.keysDown.includes("KeyD"))
             this.transform.position.x = this.gameObject.transform.position.x + Time.deltaTime * this.speed
@@ -21,11 +25,7 @@ class UpdateComponent extends Component {
         if(Input.keysDown.includes("ArrowDown") || Input.keysDown.includes("KeyS"))
             this.transform.position.y = this.gameObject.transform.position.y + Time.deltaTime*  this.speed
 
-        if(this.timeSinceLastLaser > 30 && Input.keysDown.includes("Space")){
-            this.timeSinceLastLaser = 0
-            let laserGameObject = instantiate(new LaserGameObject(), this.transform.position.clone())
-            laserGameObject.getComponent(Polygon).fillStyle = "lime"
-        }
+        this.fireLaser()
 
         if (this.gameObject.transform.position.y <= 0)
             this.gameObject.transform.position.y = 0
@@ -44,7 +44,27 @@ class UpdateComponent extends Component {
             this.gameObject.destroy()
         }
     }
+    fireLaser() {
+        this.timeSinceLastLaser += Time.deltaTime
 
-    //fireLaser() {}
+        if (this.timeSinceLastLaser > this.laserBuffer && Input.keysDown.includes("Space")) {
+            console.log("Fired laser")
 
+            this.timeSinceLastLaser = 0
+
+            const laser = this.pool.get()
+            const laserController = laser.getComponent(LaserController)
+
+            laserController.pool = this.pool
+            laserController.isActive = true
+            laserController.hit = false
+
+            laser.getComponent(Polygon).fillStyle = "lime"
+            laser.transform.position = this.transform.position.clone()
+        }
+    }
+
+    createLaser() {
+        return instantiate(new LaserGameObject(), new Vector2(-1000, -1000))
+    }
 }
