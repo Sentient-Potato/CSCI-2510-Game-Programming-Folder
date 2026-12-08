@@ -39,7 +39,7 @@ class ObjectPooler {
         obj.active = true
         this.active.push(obj)
 
-        console.log("Pool get() called")
+        //console.log("Pool get() called")
         return obj
     }
 
@@ -61,7 +61,6 @@ class ObjectPooler {
                 this.release(obj) // Moves the object from "active" back to "pool"
             }
         }
-
     }
 
     // Deactive an object, resets the object, and return it to the pool

@@ -1,5 +1,5 @@
 class UpdateComponent extends Component {
-    speed = 200
+    speed = 250
     canMove = true
     
     start() {
@@ -12,7 +12,6 @@ class UpdateComponent extends Component {
     }
 
     update() {
-
         if(Input.keysDown.includes("ArrowRight") || Input.keysDown.includes("KeyD"))
             this.transform.position.x = this.gameObject.transform.position.x + Time.deltaTime * this.speed
 
@@ -57,7 +56,7 @@ class UpdateComponent extends Component {
 
             laserController.pool = this.pool
             laserController.active = true
-            laserController.hit = false
+            laserController.targetTag = "Enemy"
 
             laser.getComponent(Polygon).fillStyle = "lime"
             laser.transform.position = this.transform.position.clone()

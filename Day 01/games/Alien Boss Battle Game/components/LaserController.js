@@ -2,49 +2,53 @@ class LaserController extends Component{
     pool
     start() {
         this.direction = 1
-        this.speed = 120
+        this.speed = 200
         this.targetTag = "Enemy"
         this.damage = 1
-
-        this.hit = false
 
         this.active = false
     }
 
     update(){
-        if (!this.active || this.hit) {
+        if (!this.active) {
             return
         }
 
         this.transform.position.x += Time.deltaTime * this.speed * this.direction
 
-        if(this.transform.position.x > Globals.maxXcoordinate - 20 || this.transform.position.x < 90){
+        if(this.transform.position.x > Globals.maxXcoordinate + 250 || this.transform.position.x < 90){
             this.pool.release(this.gameObject)
+            console.log("Laser 'Out-of-Bounds' release")
         }
     }
 
+
     reset() {
-        this.hit = false
         this.active = false
         this.transform.position = new Vector2(-2000, -2000)
     }
 
     onCollisionStay(other) {
-        if (!this.active || this.hit) {
+        console.log("Target hit")
+        // console.log("Collision Object:", other)
+        // console.log("Object Name:", other.name)
+        // console.log("Object Tags:", other.tags)
+        // console.log("Target Tag:", this.targetTag)
+        if (!this.active) {
             return
         }
-
-        if (!other.tags || !other.tags.includes(this.targetTag)) 
+        // BUG HERE!
+        // other.tags[1] is undefined. other.tags.includes(this.targetTag) returns false. Because of this, the collision code stops. 
+        if (!other.tags || !other.tags.includes(this.targetTag)) { 
             return
-
-        this.hit = true
+        }
         
         let health = other.getComponent(Health)
+        this.pool.release(this.gameObject)
+        console.log("Laser 'Collision' release")
 
         if (health) 
             health.health -= this.damage
-        
-        this.pool.release(this.gameObject)
 
         if (this.targetTag == "MainShip") {
             let gameObjects = GameObject.findGameObjectByType(Transform)
@@ -60,5 +64,6 @@ class LaserController extends Component{
                 gameObject.broadcastMessage("updatePoints", [1])
             }
         }
+        return true
     }
 }

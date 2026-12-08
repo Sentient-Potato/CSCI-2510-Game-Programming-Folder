@@ -1,6 +1,6 @@
 class LaserGameObject extends GameObject{
     constructor(){
-        super("Laser", [], "lasers")
+        super("Laser", ["Laser"], "lasers")
         let laserController = new LaserController()
 
         this.addComponent(laserController)
@@ -9,6 +9,7 @@ class LaserGameObject extends GameObject{
         this.transform.scale = new Vector2(0.25, 0.5)
 
         this.addComponent(new Collider())
+        this.addComponent(new RigidBody())
     }
 
     reset() {
