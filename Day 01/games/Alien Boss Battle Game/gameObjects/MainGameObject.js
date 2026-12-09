@@ -6,6 +6,7 @@ class MainGameObject extends GameObject {
         this.addComponent(new Health(), {health: Globals.playerHealth})
 
         this.addComponent(new Collider())
+        this.addComponent(new RigidBody())
     }
 }
 

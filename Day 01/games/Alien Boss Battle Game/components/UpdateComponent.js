@@ -6,9 +6,9 @@ class UpdateComponent extends Component {
         this.timeSinceLastLaser = 0
         this.laserBuffer = 0.25
 
-        const LASER_POOL_SIZE = 100
+        const LASER_POOL_SIZE = 75
 
-        this.pool = new ObjectPooler(() => {return this.createLaser()}, LASER_POOL_SIZE)
+        this.playerLaserPool = new ObjectPooler(() => {return this.createLaser()}, LASER_POOL_SIZE)
     }
 
     update() {
@@ -43,18 +43,17 @@ class UpdateComponent extends Component {
             this.gameObject.destroy()
         }
     }
+
     fireLaser() {
         this.timeSinceLastLaser += Time.deltaTime
 
         if (this.timeSinceLastLaser > this.laserBuffer && Input.keysDown.includes("Space")) {
-            console.log("Fired laser")
-
             this.timeSinceLastLaser = 0
 
-            const laser = this.pool.get()
+            const laser = this.playerLaserPool.get()
             const laserController = laser.getComponent(LaserController)
 
-            laserController.pool = this.pool
+            laserController.pool = this.playerLaserPool
             laserController.active = true
             laserController.targetTag = "Enemy"
 

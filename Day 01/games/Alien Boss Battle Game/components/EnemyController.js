@@ -63,7 +63,7 @@ class EnemyController extends Component{
             this.laserTimer += Time.deltaTime
             if (this.laserTimer >= this.laserInterval) {
                 this.laserTimer = 0
-                this.laserController.fireLaser(300, 1, 0.5, 0.25, "yellow", 80, 50)
+                this.laserController.fireEnemyLaser()
                 this.laserInterval = Math.random() * 1 + 0.5
             }
         }
