@@ -1,29 +1,31 @@
 class EnemyController extends Component{
+    pool
     xDirection = -1
-    speed = 70
 
+    // Default vaules here
+    speed = 200
     shipCollisionDamage = 5
+    minionLaserInterval = 1.5
+
+    laserTimer = 0
 
     yRandomTimer = 0
-    yRandomInterval = Math.random() * 2 + 0.5
+    yRandomInterval = Math.random() * 3 + 0.5
     ySpeed = Math.random() * 160 + 20
     yDirection = Math.random() < 0.5 ? 1 : -1
 
-    laserTimer = 0
-    laserInterval = 1
-
     // sort of a debug statement to stop enemies from firing lasers
-    stopLasers = true
-
-    isActive = true
+    stopLasers = false
 
     start() {
         this.laserController = new EnemyLaserController()
         this.gameObject.addComponent(this.laserController)
+
+        this.active = false
     }
 
     update(){
-        if (!this.isActive) {
+        if (!this.active) {
             return
         }
 
@@ -43,53 +45,71 @@ class EnemyController extends Component{
         
         if(this.transform.position.x < 0 || this.transform.position.y < 0 || this.transform.position.y > Globals.maxYcoordinate - 60){
             //this.gameObject.destroy()
-            this.isActive = false
-            return
+            this.pool.release(this.gameObject)
         }
 
         if(this.gameObject.getComponent(Health).health <= 0){
             //this.gameObject.destroy()
-            this.isActive = false
+            this.pool.release(this.gameObject)
 
             let pointObjects = GameObject.findGameObjectByType(Transform)
                 for (const pointObject of pointObjects) {
                     pointObject.broadcastMessage("updatePoints", [5])
                 }
-
             return
         }
 
         if (!this.stopLasers) {
             this.laserTimer += Time.deltaTime
-            if (this.laserTimer >= this.laserInterval) {
+            if (this.laserTimer >= this.minionLaserInterval) {
                 this.laserTimer = 0
-                this.laserController.fireEnemyLaser()
-                this.laserInterval = Math.random() * 1 + 0.5
+                this.laserController.fireEnemyLaser(300, 1, 0.5, 0.25, 50, 55, "yellow")
+                // fireEnemyLaser(laserSpeed, laserDamage, laserXScale, laserYScale, addXPosition, addYPosition, laserColor)
+                this.minionLaserInterval = Math.random() * 1 + 0.5
             }
         }
     }
 
     reset() {
-        this.isActive = false
         let health = this.gameObject.getComponent(Health)
         health = 3
+        this.active = false
+        this.transform.position = new Vector2(-1075, -1075)
     }
 
     onCollisionStay(other) {
-        if (!other.tags.includes("MainShip"))
+        if (!this.active || !other.tags || !other.tags.includes("MainShip"))
             return
 
-        let health = other.getComponent(Health)
+        let mainShipHealth = other.getComponent(Health)
+        this.pool.release(this.gameObject)
 
-        if (health)
-            health.health -= this.shipCollisionDamage
+        if (mainShipHealth)
+            mainShipHealth.health -= this.shipCollisionDamage
 
-        let gameObjects = GameObject.findGameObjectByType(Transform)
+        let gameObjects = GameObject.findGameObjectsWithTag("MainShip")
         for (const gameObject of gameObjects) {
-            gameObject.broadcastMessage("updateHealth", [this.shipCollisionDamage])
-            //this.gameObject.destroy()
-            this.isActive = false
+            gameObject.broadcastMessage("updatePlayerHealth", [this.shipCollisionDamage])
         }
     }
 }
+/*
+
+        if (this.targetTag == "MainShip") {
+            let gameObjects = GameObject.findGameObjectByType(Transform)
+            for (const gameObject of gameObjects) {
+                gameObject.broadcastMessage("updatePlayerHealth", [this.damage])
+            }
+        }
+
+        if (this.targetTag == "Enemy") {
+            let gameObjects = GameObject.findGameObjectsWithTag("Enemy")
+            for (const gameObject of gameObjects) {
+                gameObject.broadcastMessage("updateBossHealth", [this.damage])
+                gameObject.broadcastMessage("updatePoints", [1])
+                //this.pool.release(this.gameObject)
+            }
+        }
+    }
+*/
 

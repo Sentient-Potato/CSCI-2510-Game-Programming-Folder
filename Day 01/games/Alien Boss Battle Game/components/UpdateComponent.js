@@ -1,5 +1,5 @@
 class UpdateComponent extends Component {
-    speed = 250
+    speed = 350
     canMove = true
     
     start() {

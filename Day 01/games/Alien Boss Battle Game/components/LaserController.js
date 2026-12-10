@@ -21,10 +21,9 @@ class LaserController extends Component{
         }
     }
 
-
     reset() {
         this.active = false
-        this.transform.position = new Vector2(-2000, -2000)
+        this.transform.position = new Vector2(-1000, -1000)
     }
 
     onCollisionStay(other) {
@@ -49,12 +48,12 @@ class LaserController extends Component{
         }
 
         if (this.targetTag == "Enemy") {
-            let gameObjects = GameObject.findGameObjectByType(Transform)
+            let gameObjects = GameObject.findGameObjectsWithTag("Enemy")
             for (const gameObject of gameObjects) {
                 gameObject.broadcastMessage("updateBossHealth", [this.damage])
                 gameObject.broadcastMessage("updatePoints", [1])
+                //this.pool.release(this.gameObject)
             }
         }
-        return true
     }
 }

@@ -15,12 +15,20 @@ class BossController extends Component {
     summonMinionInterval = 4
 
     disableLasers = false
-    disableMinions = true
+    disableMinions = false
+
+    minionSpeed = Math.random() * 120 + 120
+    minionCollisionDamage = 50
+    minionLaserInterval = 1.5
 
     start() {
         this.laserController = new EnemyLaserController()
         this.gameObject.addComponent(this.laserController)
-    
+        
+        const MINION_POOL_SIZE = 2
+
+        this.minionPool = new ObjectPooler(() => {return this.createEnemyShip()}, MINION_POOL_SIZE)
+        // this.enemyLaserPool = new ObjectPooler(() => {return this.createEnemyLaser()}, ENEMY_LASER_POOL_SIZE)
     }
 
     update() {
@@ -94,20 +102,31 @@ class BossController extends Component {
             return
         }
         else {
-            this.summonMinionTimer += Time.deltaTime
-            if (this.summonMinionTimer >= this.summonMinionInterval) {
-                this.summonMinionTimer = 0
-                let randomYPosition = Math.random() * 300 + 75
-                let randomSpeed = Math.random() * 120 + 120
-                this.summonEnemyShip(randomYPosition, randomSpeed)
-                this.summonMinionInterval = Math.random() * 4 + 1
-            }
+            this.summonMinion()
         }
     }
 
-    summonEnemyShip(addYPosition, enemySpeed) {
-        let minion = new EnemyShipGameObject()
-        let bossPosition = this.transform.position
-        instantiate(minion, new Vector2(bossPosition.x - 100, bossPosition.y + addYPosition))
+    summonMinion() {
+       this.summonMinionTimer += Time.deltaTime
+
+       if (this.summonMinionTimer >= this.summonMinionInterval) {
+        this.summonMinionTimer = 0
+        const minion = this.minionPool.get()
+        const minionController = minion.getComponent(EnemyController)
+
+        minionController.pool = this.minionPool
+        minionController.active = true
+        minionController.speed = this.minionSpeed
+        minionController.shipCollisionDamage = this.minionCollisionDamage
+        minionController.laserInterval = this.minionLaserInterval
+
+        minion.getComponent(Polygon).fillStyle = "Maroon"
+        minion.transform.position = this.transform.position.clone()
+        minion.transform.position.y += Math.random() * 300 + 75
+       }
+    }
+
+    createEnemyShip() {
+        return instantiate(new EnemyShipGameObject(), new Vector2(-1075, -1075))
     }
 }
