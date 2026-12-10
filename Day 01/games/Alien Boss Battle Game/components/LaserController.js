@@ -26,7 +26,7 @@ class LaserController extends Component{
         this.transform.position = new Vector2(-1000, -1000)
     }
 
-    onCollisionStay(other) {
+    onTriggerStay(other) {
         if (!this.active) {
             return
         }
@@ -41,7 +41,7 @@ class LaserController extends Component{
             health.health -= this.damage
 
         if (this.targetTag == "MainShip") {
-            let gameObjects = GameObject.findGameObjectByType(Transform)
+            let gameObjects = GameObject.findGameObjectsWithTag("PlayerHealth")
             for (const gameObject of gameObjects) {
                 gameObject.broadcastMessage("updatePlayerHealth", [this.damage])
             }

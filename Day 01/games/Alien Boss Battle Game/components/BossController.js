@@ -14,24 +14,36 @@ class BossController extends Component {
     summonMinionTimer = 0
     summonMinionInterval = 4
 
-    disableLasers = false
-    disableMinions = false
-
     minionSpeed = Math.random() * 120 + 120
     minionCollisionDamage = 50
     minionLaserInterval = 1.5
 
-    start() {
-        this.laserController = new EnemyLaserController()
-        this.gameObject.addComponent(this.laserController)
-        
-        const MINION_POOL_SIZE = 2
+    // Laser attributes
+    bossLaserSpeed = 300
+    bossLaserDamage = 5
 
+    // Debug statements
+    disableLasers = false
+    disableMinions = false
+
+    start() {
+        // this.laserController = new EnemyLaserController()
+        // this.gameObject.addComponent(this.laserController)
+
+        this.timeSinceLastLaser = 0
+        this.laserBuffer = 0.25
+        this.bossLaserPool = GameObject.findGameObjectsWithTag("LaserPool")[0].getComponent(LaserPoolController)
+        
+        if (this.disableMinions) {
+            return
+        }
+        const MINION_POOL_SIZE = 2
         this.minionPool = new ObjectPooler(() => {return this.createEnemyShip()}, MINION_POOL_SIZE)
-        // this.enemyLaserPool = new ObjectPooler(() => {return this.createEnemyLaser()}, ENEMY_LASER_POOL_SIZE)
     }
 
     update() {
+        this.timeSinceLastLaser += Time.deltaTime
+
         if(this.gameObject.getComponent(Health).health <= 0)
             this.gameObject.destroy()
 
@@ -47,6 +59,12 @@ class BossController extends Component {
         }
         else {
             if (this.laserTier == 1) {
+                this.fireBossLaser(225)
+            }
+
+        }
+        /*else {
+            if (this.laserTier == 1) {
                 this.middleLaserTimer += Time.deltaTime
 
                 if (this.middleLaserTimer >= this.middleLaserInterval) {
@@ -55,7 +73,6 @@ class BossController extends Component {
                     this.middleLaserInterval = Math.random() * 3 + 0.1
                 }
             }
-//    fireEnemyLaser(laserSpeed, laserDamage, laserXScale, laserYScale, addXPosition, addYPosition) 
 
             if (this.laserTier == 2) {
                 this.topLaserTimer += Time.deltaTime
@@ -96,13 +113,26 @@ class BossController extends Component {
                     this.bottomLaserInterval = Math.random() * 3 + 0.1
                 }
             }
-        }
+        } */
 
         if (this.disableMinions) {
             return
         }
         else {
             this.summonMinion()
+        }
+    }
+
+    fireBossLaser(addYPosition) {
+        if (this.timeSinceLastLaser >= this.laserBuffer) {
+            this.timeSinceLastLaser = 0
+            this.laserBuffer = Math.random() * 2 + 0.1
+
+            let bossLaser = this.bossLaserPool.getLaser("MainShip", this.bossLaserDamage, this.bossLaserSpeed, -1, 
+                {laserColor: "red", laserRotation: Math.PI, laserXScale: 0.75, laserYScale: 0.6})
+            
+            bossLaser.transform.position = this.transform.position.clone()
+            bossLaser.transform.position.plusEquals(new Vector2(40, addYPosition))
         }
     }
 

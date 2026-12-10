@@ -4,30 +4,34 @@ class EnemyController extends Component{
 
     // Default vaules here
     speed = 200
-    shipCollisionDamage = 5
-    minionLaserInterval = 1.5
-
-    laserTimer = 0
+    shipCollisionDamage = 300
 
     yRandomTimer = 0
     yRandomInterval = Math.random() * 3 + 0.5
     ySpeed = Math.random() * 160 + 20
     yDirection = Math.random() < 0.5 ? 1 : -1
+    
+    // Laser attributes
+    enemyLaserSpeed = 350
+    enemyLaserDamage = 1
 
     // sort of a debug statement to stop enemies from firing lasers
     stopLasers = false
 
     start() {
-        this.laserController = new EnemyLaserController()
-        this.gameObject.addComponent(this.laserController)
+        // Fire laser settings (I've lost the sauce and don't know if this should be inside or outside the function)
+        this.timeSinceLastLaser = 0
+        this.laserBuffer = 0.5
+        this.enemyLaserPool = GameObject.findGameObjectsWithTag("LaserPool")[0].getComponent(LaserPoolController)
 
-        this.active = false
     }
 
     update(){
         if (!this.active) {
             return
         }
+        
+        this.timeSinceLastLaser += Time.deltaTime
 
         this.transform.position.x += Time.deltaTime * this.speed * this.xDirection
 
@@ -60,13 +64,19 @@ class EnemyController extends Component{
         }
 
         if (!this.stopLasers) {
-            this.laserTimer += Time.deltaTime
-            if (this.laserTimer >= this.minionLaserInterval) {
-                this.laserTimer = 0
-                this.laserController.fireEnemyLaser(300, 1, 0.5, 0.25, 50, 55, "yellow")
-                // fireEnemyLaser(laserSpeed, laserDamage, laserXScale, laserYScale, addXPosition, addYPosition, laserColor)
-                this.minionLaserInterval = Math.random() * 1 + 0.5
-            }
+            this.fireEnemyLaser()
+        }
+    }
+
+    fireEnemyLaser() {
+        if (this.timeSinceLastLaser >= this.laserBuffer) {
+            this.timeSinceLastLaser = 0
+
+            let enemyLaser = this.enemyLaserPool.getLaser("MainShip", this.enemyLaserDamage, this.enemyLaserSpeed, -1, 
+                {laserColor: "yellow", laserRotation: Math.PI, laserXScale: 0.25, laserYScale: 0.5})
+            
+            enemyLaser.transform.position = this.transform.position.clone()
+            enemyLaser.transform.position.plusEquals(new Vector2(20, 55))
         }
     }
 
@@ -81,35 +91,11 @@ class EnemyController extends Component{
         if (!this.active || !other.tags || !other.tags.includes("MainShip"))
             return
 
-        let mainShipHealth = other.getComponent(Health)
         this.pool.release(this.gameObject)
 
-        if (mainShipHealth)
-            mainShipHealth.health -= this.shipCollisionDamage
-
-        let gameObjects = GameObject.findGameObjectsWithTag("MainShip")
+        let gameObjects = GameObject.findGameObjectsWithTag("PlayerHealth")
         for (const gameObject of gameObjects) {
             gameObject.broadcastMessage("updatePlayerHealth", [this.shipCollisionDamage])
         }
     }
 }
-/*
-
-        if (this.targetTag == "MainShip") {
-            let gameObjects = GameObject.findGameObjectByType(Transform)
-            for (const gameObject of gameObjects) {
-                gameObject.broadcastMessage("updatePlayerHealth", [this.damage])
-            }
-        }
-
-        if (this.targetTag == "Enemy") {
-            let gameObjects = GameObject.findGameObjectsWithTag("Enemy")
-            for (const gameObject of gameObjects) {
-                gameObject.broadcastMessage("updateBossHealth", [this.damage])
-                gameObject.broadcastMessage("updatePoints", [1])
-                //this.pool.release(this.gameObject)
-            }
-        }
-    }
-*/
-

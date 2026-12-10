@@ -1,7 +1,7 @@
 class UpdateComponent extends Component {
     speed = 350
     canMove = true
-    laserSpeed = 200
+    laserSpeed = 250
     laserDamage = 5
     
     start() {
@@ -9,10 +9,6 @@ class UpdateComponent extends Component {
         this.laserBuffer = 0.25
 
         this.laserPool = GameObject.findGameObjectsWithTag("LaserPool")[0].getComponent(LaserPoolController)
-
-        // const LASER_POOL_SIZE = 75
-
-        // this.playerLaserPool = new ObjectPooler(() => {return this.createLaser()}, LASER_POOL_SIZE)
     }
 
     update() {
@@ -54,10 +50,11 @@ class UpdateComponent extends Component {
         if (this.timeSinceLastLaser > this.laserBuffer && Input.keysDown.includes("Space")) {
             this.timeSinceLastLaser = 0
 
-            let laser = this.laserPool.getLaser("Enemy", this.laserDamage, this.laserSpeed, 1, "lime")
+            let laser = this.laserPool.getLaser("Enemy", this.laserDamage, this.laserSpeed, 1, 
+                {laserColor: "lime", laserXScale: 0.25, laserYScale: 0.5})
 
             laser.transform.position = this.transform.position.clone()
-            //laser.transform.scale = new Vector2(0.5, 0.5)
         }
     }
+
 }

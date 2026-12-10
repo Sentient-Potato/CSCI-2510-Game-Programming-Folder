@@ -3,7 +3,7 @@ class GenericLevel extends Scene {
         super("#03002e")
         this.instantiate(new GameAreaGameObject(), new Vector2(0, 0), 0)
         this.instantiate(new MainGameObject(), new Vector2(1200, 200), 0)
-        //this.instantiate(new BossGameObject(), new Vector2(Globals.maxXcoordinate-200, -100), 0)
+        this.instantiate(new BossGameObject(), new Vector2(Globals.maxXcoordinate-200, -100), 0)
     
         this.instantiate(new BossHealthBarGameObject(), new Vector2(250, 30))
         

@@ -1,13 +1,10 @@
 class EntityHealthController extends Component {
     // Mostly for player, but I can call the enemy health here too
-    update() {
+    updatePlayerHealth(delta) {
+        Globals.playerHealth -= delta
+
         let playerHealthPercent = (Globals.playerHealth / Globals.playerMaxHealth) * 100
         this.gameObject.getComponent(TextLabel).text = Math.round(playerHealthPercent) + "%"
-    }
-
-    updatePlayerHealth(delta) {
-        let damage = delta / Globals.playerMaxHealth
-        Globals.playerHealth -= damage * Globals.playerMaxHealth
     }
 
     updateEnemyHealth() {

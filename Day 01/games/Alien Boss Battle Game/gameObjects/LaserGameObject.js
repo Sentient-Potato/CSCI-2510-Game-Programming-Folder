@@ -6,8 +6,6 @@ class LaserGameObject extends GameObject{
         this.addComponent(laserController)
         this.addComponent(new Polygon(), {points:Assets.laser})
 
-        this.transform.scale = new Vector2(0.25, 0.5)
-
         let collider = new Collider()
         collider.isTrigger = true
         this.addComponent(collider)
