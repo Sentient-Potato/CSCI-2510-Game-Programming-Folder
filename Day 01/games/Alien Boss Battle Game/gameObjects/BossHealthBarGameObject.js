@@ -10,3 +10,11 @@ class BossHealthBarGameObject extends GameObject {
         this.transform.useLetterBoxing = false
     }
 }
+/*
+        this.direction = 1
+        this.speed = 200
+        this.targetTag = "Enemy"
+        this.damage = 1
+
+        this.active = false
+*/

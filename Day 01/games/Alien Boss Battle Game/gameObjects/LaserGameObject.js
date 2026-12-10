@@ -8,7 +8,10 @@ class LaserGameObject extends GameObject{
 
         this.transform.scale = new Vector2(0.25, 0.5)
 
-        this.addComponent(new Collider())
+        let collider = new Collider()
+        collider.isTrigger = true
+        this.addComponent(collider)
+
         this.addComponent(new RigidBody())
     }
 
