@@ -72,7 +72,7 @@ class EnemyController extends Component{
         if (this.timeSinceLastLaser >= this.laserBuffer) {
             this.timeSinceLastLaser = 0
 
-            let enemyLaser = this.enemyLaserPool.getLaser("MainShip", this.enemyLaserDamage, this.enemyLaserSpeed, -1, 
+            let enemyLaser = this.enemyLaserPool.getLaser("MainShip", this.enemyLaserDamage, this.enemyLaserSpeed, "enemy", -1, 
                 {laserColor: "yellow", laserRotation: Math.PI, laserXScale: 0.25, laserYScale: 0.5})
             
             enemyLaser.transform.position = this.transform.position.clone()
@@ -81,9 +81,11 @@ class EnemyController extends Component{
     }
 
     reset() {
-        let health = this.gameObject.getComponent(Health)
+        let health = this.gameObject.getComponent(Health).health
         health = 3
+
         this.active = false
+        this.gameObject.layer = "inactive"
         this.transform.position = new Vector2(-1075, -1075)
     }
 

@@ -1,6 +1,8 @@
 class LaserGameObject extends GameObject{
     constructor(){
-        super("Laser", ["Laser"], "lasers")
+        super("Laser", ["Laser"], "inactive")
+        // In "inactive" by default, moves to "laser" when called
+
         let laserController = new LaserController()
 
         this.addComponent(laserController)

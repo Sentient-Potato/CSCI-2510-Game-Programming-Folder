@@ -3,8 +3,9 @@ class LaserController extends Component{
     start() {
         this.direction = 1
         this.speed = 200
-        this.targetTag = "Enemy"
+        this.targetTag = ""
         this.damage = 1
+        this.laserType = ""
 
         this.active = false
     }
@@ -23,6 +24,7 @@ class LaserController extends Component{
 
     reset() {
         this.active = false
+        this.gameObject.layer = "inactive"
         this.transform.position = new Vector2(-1000, -1000)
     }
 
@@ -30,6 +32,19 @@ class LaserController extends Component{
         if (!this.active) {
             return
         }
+
+        if (other.tags && other.tags.includes("Laser")) {
+
+            let otherLaser = other.getComponent(LaserController)
+
+            if (otherLaser && otherLaser.active && otherLaser.laserType != this.laserType) {
+                this.pool.release(this.gameObject)
+                otherLaser.pool.release(other)
+            }
+
+            return
+        }
+
         if (!other.tags || !other.tags.includes(this.targetTag)) { 
             return
         }

@@ -2,7 +2,7 @@ class UpdateComponent extends Component {
     speed = 350
     canMove = true
     laserSpeed = 250
-    laserDamage = 5
+    laserDamage = 10
     
     start() {
         this.timeSinceLastLaser = 0
@@ -50,7 +50,7 @@ class UpdateComponent extends Component {
         if (this.timeSinceLastLaser > this.laserBuffer && Input.keysDown.includes("Space")) {
             this.timeSinceLastLaser = 0
 
-            let laser = this.laserPool.getLaser("Enemy", this.laserDamage, this.laserSpeed, 1, 
+            let laser = this.laserPool.getLaser("Enemy", this.laserDamage, this.laserSpeed, "player", 1, 
                 {laserColor: "lime", laserXScale: 0.25, laserYScale: 0.5})
 
             laser.transform.position = this.transform.position.clone()

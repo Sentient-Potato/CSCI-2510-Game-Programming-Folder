@@ -1,6 +1,7 @@
 class EnemyShipGameObject extends GameObject {
     constructor() {
-        super("Enemy", ["Enemy"], "ships")
+        super("Enemy", ["Enemy"], "inactive")
+        // Should start out on inactive layer, will move to ships layer when active
 
         let enemyController = new EnemyController()
 
