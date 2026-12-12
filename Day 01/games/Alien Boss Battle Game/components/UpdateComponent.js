@@ -41,6 +41,7 @@ class UpdateComponent extends Component {
 
         if(this.gameObject.getComponent(Health).health <= 0){
             this.gameObject.destroy()
+            SceneManager.nextScene = GameOverScene
         }
     }
 

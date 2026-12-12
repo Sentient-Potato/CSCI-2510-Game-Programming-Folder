@@ -35,5 +35,9 @@ class WinningScene extends Scene{
         star.transform.anchorMax = new Vector2(0.5, 0.5)
         star.transform.offsetLowerRight = new Vector2(8, 8)
         this.instantiate(star)
+
+        const gameOverSceneController = new GameObject("Game Over Scene Controller", [], "UI")
+        gameOverSceneController.addComponent(new GameOverSceneController())
+        this.instantiate(gameOverSceneController)
     }
 }

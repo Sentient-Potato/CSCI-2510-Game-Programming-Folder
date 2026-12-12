@@ -1,16 +1,6 @@
 class BossController extends Component {
     direction = 1
 
-    //laserTier = 1
-
-    topLaserTimer = 0
-    middleLaserTimer = 0
-    bottomLaserTimer = 0
-
-    topLaserInterval = 1
-    middleLaserInterval = 1
-    bottomLaserInterval = 1
-
     summonMinionTimer = 0
     summonMinionInterval = 3
 
@@ -20,7 +10,7 @@ class BossController extends Component {
 
     // Laser attributes
     bossLaserSpeed = 300
-    bossLaserDamage = 5
+    bossLaserDamage = 20
 
     // Debug statements
     disableLasers = false
@@ -39,6 +29,8 @@ class BossController extends Component {
         this.laserBufferMID = 0.25
         this.laserBufferBOT = 0.25
 
+        this.bossHealth = this.gameObject.getComponent(Health).health
+
         this.bossLaserPool = GameObject.findGameObjectsWithTag("LaserPool")[0].getComponent(LaserPoolController)
         
         if (this.disableMinions) {
@@ -51,9 +43,11 @@ class BossController extends Component {
     update() { 
         this.timeSinceLastLaserMID += Time.deltaTime 
 
-        if(this.gameObject.getComponent(Health).health <= 0)
+        if(this.bossHealth <= 0) {
             this.gameObject.destroy()
-
+            SceneManager.nextScene = WinningScene
+        }
+            
         this.transform.position.y += Time.deltaTime * 100 * this.direction
         if (this.transform.position.y > Globals.maxYcoordinate-400) 
             this.direction = -1
@@ -65,10 +59,8 @@ class BossController extends Component {
             return
         }
         else {
-            let bossHealth = this.gameObject.getComponent(Health).health
-            let bossMaxHealth = Globals.bossHealth
 
-            let bossHealthPercent = (bossHealth/bossMaxHealth) * 100
+            let bossHealthPercent = (this.bossHealth/Globals.bossMaxHealth) * 100
             
             if (bossHealthPercent <= 80) {
                 this.timeSinceLastLaserTOP += Time.deltaTime

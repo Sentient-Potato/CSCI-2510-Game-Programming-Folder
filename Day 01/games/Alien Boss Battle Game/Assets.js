@@ -78,8 +78,8 @@ class Assets {
 
     static bossHealthBar = [
         new Vector2(0, 0),
-        new Vector2(Globals.bossHealth, 0),
-        new Vector2(Globals.bossHealth, 25),
+        new Vector2(Globals.bossMaxHealth, 0),
+        new Vector2(Globals.bossMaxHealth, 25),
         new Vector2(0, 25)
     ]
 
@@ -181,31 +181,5 @@ class Assets {
         new Vector2(16, 60),
         new Vector2(8, 56),
         new Vector2(0, 48)
-    ]
-
-    static skullEye = [
-        new Vector2(-16, -8),
-        new Vector2(-15, -12),
-        new Vector2(-12, -15),
-        new Vector2(-8, -16),
-        new Vector2(8, -16),
-        new Vector2(12, -15),
-        new Vector2(15, -12),
-        new Vector2(16, -8),
-        new Vector2(16, 8),
-        new Vector2(15, 12),
-        new Vector2(12, 15),
-        new Vector2(8, 16),
-        new Vector2(-8, 16),
-        new Vector2(-12, 15),
-        new Vector2(-15, 12),
-        new Vector2(-16, 8)
-    ]
-
-    static skullNose = [
-        new Vector2(-8, 8),
-        new Vector2(0, -8),
-        new Vector2(8, 8),
-        new Vector2(0, 4)
     ]
 }

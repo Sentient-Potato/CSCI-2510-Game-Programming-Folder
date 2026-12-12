@@ -9,7 +9,7 @@ class BossHealthBarController extends Component {
         }
 
         let bossHealth = bosses[0].getComponent(Health).health
-        let healthPercent = bossHealth / Globals.bossHealth
+        let healthPercent = bossHealth / Globals.bossMaxHealth
 
         healthPercent = Math.max(0, Math.min(1, healthPercent))
 

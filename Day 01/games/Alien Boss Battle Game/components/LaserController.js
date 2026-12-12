@@ -63,11 +63,16 @@ class LaserController extends Component{
         }
 
         if (this.targetTag == "Enemy") {
-            let gameObjects = GameObject.findGameObjectsWithTag("Enemy")
-            for (const gameObject of gameObjects) {
-                gameObject.broadcastMessage("updateBossHealth", [this.damage])
-                gameObject.broadcastMessage("updatePoints", [1])
-                //this.pool.release(this.gameObject)
+            let enemies = GameObject.findGameObjectsWithTag("Enemy")
+
+            for (const enemy of enemies) {
+                enemy.broadcastMessage("updateBossHealth", [this.damage])
+            }
+
+            let points = GameObject.findGameObjectsWithTag("Points")
+
+            for (const pointsObject of points) {
+                pointsObject.broadcastMessage("updatePoints", [1])
             }
         }
     }

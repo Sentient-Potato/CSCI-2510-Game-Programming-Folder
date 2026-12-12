@@ -7,4 +7,6 @@ class GameOverSceneController extends Component{
             SceneManager.nextScene = OpeningScene
         }  
     }
+
+    // NEEDS TO RESET THE ENTIRE GAME
 }
