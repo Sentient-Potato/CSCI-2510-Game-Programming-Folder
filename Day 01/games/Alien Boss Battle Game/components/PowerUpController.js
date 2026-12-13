@@ -47,8 +47,14 @@ class PowerUpController extends Component{
 
         if (other.tags && other.tags.includes("MainShip")) {
             if (this.powerType == "heal") {
-                let health = other.getComponent(Health).health
-                health = Math.min(Globals.playerMaxHealth, health + (Globals.playerMaxHealth * 0.2))
+                let healing = Globals.playerMaxHealth * 0.2
+
+                let playerHealth = GameObject.findGameObjectsWithTag("PlayerHealth")
+
+                for (const playerHealthObject of playerHealth) {
+                    playerHealthObject.broadcastMessage("updatePlayerHealth", [-healing])
+                }
+                
             }
             else {
                 let playerController = other.getComponent(UpdateComponent)
@@ -62,3 +68,11 @@ class PowerUpController extends Component{
         }
     }
 }
+
+/*
+        if (this.targetTag == "MainShip") {
+            let gameObjects = GameObject.findGameObjectsWithTag("PlayerHealth")
+            for (const gameObject of gameObjects) {
+                gameObject.broadcastMessage("updatePlayerHealth", [this.damage])
+            }
+*/

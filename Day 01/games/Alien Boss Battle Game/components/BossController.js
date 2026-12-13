@@ -17,8 +17,7 @@ class BossController extends Component {
     disableMinions = false
 
     start() {
-        // this.laserController = new EnemyLaserController()
-        // this.gameObject.addComponent(this.laserController)
+        this.bossSpeed = 100
 
         this.timeSinceLastLaserTOP = 0
         this.timeSinceLastLaserMID = 0
@@ -48,7 +47,7 @@ class BossController extends Component {
             SceneManager.nextScene = WinningScene
         }
             
-        this.transform.position.y += Time.deltaTime * 100 * this.direction
+        this.transform.position.y += Time.deltaTime * this.bossSpeed * this.direction
         if (this.transform.position.y > Globals.maxYcoordinate-400) 
             this.direction = -1
 
@@ -62,14 +61,16 @@ class BossController extends Component {
 
             let bossHealthPercent = (this.bossHealth/Globals.bossMaxHealth) * 100
             
-            if (bossHealthPercent <= 80) {
+            if (bossHealthPercent <= 60) {
+                this.bossSpeed = 150
                 this.timeSinceLastLaserTOP += Time.deltaTime
                 this.timeSinceLastLaserBOT += Time.deltaTime
                 this.fireTopLaser()
                 this.fireBottomLaser()
             }
 
-            if (bossHealthPercent <= 50) {
+            if (bossHealthPercent <= 30) {
+                this.bossSpeed = 200
                 this.fireTopLaser()
                 this.fireMiddleLaser()
                 this.fireBottomLaser()

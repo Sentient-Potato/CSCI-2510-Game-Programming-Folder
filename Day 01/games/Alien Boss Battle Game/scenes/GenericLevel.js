@@ -5,7 +5,13 @@ class GenericLevel extends Scene {
         this.instantiate(new MainGameObject(), new Vector2(1200, 200), 0)
         this.instantiate(new BossGameObject(), new Vector2(Globals.maxXcoordinate-200, -100), 0)
     
-        this.instantiate(new BossHealthBarGameObject(), new Vector2(250, 30))
+        //this.instantiate(new BossHealthBarGameObject(), new Vector2(250, 30))
+
+        const bossHealthBar = this.instantiate(new BossHealthBarGameObject())
+        bossHealthBar.transform.anchorMin = new Vector2(0.5, 0)
+        bossHealthBar.transform.anchorMax = new Vector2(0.5, 0)
+        bossHealthBar.transform.offsetUpperLeft = new Vector2(-400, 30)
+        bossHealthBar.transform.offsetLowerRight = new Vector2(400, 60)
         
         this.instantiate(new LaserPoolGameObject())
 

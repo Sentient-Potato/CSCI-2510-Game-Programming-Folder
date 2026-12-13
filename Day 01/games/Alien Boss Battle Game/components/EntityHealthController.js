@@ -5,7 +5,7 @@ class EntityHealthController extends Component {
     }
     
     updatePlayerHealth(delta) {
-        this.playerHealth =  Math.max(0, this.playerHealth - delta)
+        this.playerHealth =  Math.max(0, Math.min(Globals.playerMaxHealth, this.playerHealth - delta))
 
         let playerHealthPercent = (this.playerHealth / Globals.playerMaxHealth) * 100
         this.gameObject.getComponent(TextLabel).text = Math.round(playerHealthPercent) + "%"

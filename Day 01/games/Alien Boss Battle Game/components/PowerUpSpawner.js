@@ -1,6 +1,6 @@
 class PowerUpSpawner extends Component{
     spawnTimer = 0
-    spawnBuffer = 10
+    spawnBuffer = 12
 
     start(){
         this.powerUpPool = GameObject.findGameObjectsWithTag("PowerUpPool")[0].getComponent(PowerUpPoolController)
