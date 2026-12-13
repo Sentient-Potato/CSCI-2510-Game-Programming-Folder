@@ -5,12 +5,12 @@ class BossController extends Component {
     summonMinionInterval = 3
 
     minionSpeed = Math.random() * 160 + 120
-    minionCollisionDamage = 50
+    minionCollisionDamage = 5
     minionLaserInterval = 1.5
 
     // Laser attributes
     bossLaserSpeed = 300
-    bossLaserDamage = 20
+    bossLaserDamage = 2
 
     // Debug statements
     disableLasers = false

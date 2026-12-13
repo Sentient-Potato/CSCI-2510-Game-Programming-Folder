@@ -9,12 +9,9 @@ class GenericLevel extends Scene {
         
         this.instantiate(new LaserPoolGameObject())
 
-        // PowerUp Slot
-        const powerUpSlotGameObject = this.instantiate(new PowerUpSlotGameObject())
-        powerUpSlotGameObject.transform.anchorMin = new Vector2(0, 1)
-        powerUpSlotGameObject.transform.anchorMax = new Vector2(0, 1)
-        powerUpSlotGameObject.transform.offsetUpperLeft = new Vector2(10, -120)
-        powerUpSlotGameObject.transform.offsetLowerRight = new Vector2(120, -10)
+        this.instantiate(new PowerUpPoolGameObject())
+
+        this.instantiate(new PowerUpSpawnerGameObject())
 
         // Player ICON Heart
         const playerIconHeartGameObject = this.instantiate(new PlayerIconHeartGameObject())

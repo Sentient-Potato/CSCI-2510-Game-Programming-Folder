@@ -4,7 +4,7 @@ class EnemyController extends Component{
 
     // Default vaules here
     speed = 200
-    shipCollisionDamage = 300
+    shipCollisionDamage = 5
 
     yRandomTimer = 0
     yRandomInterval = Math.random() * 3 + 0.5

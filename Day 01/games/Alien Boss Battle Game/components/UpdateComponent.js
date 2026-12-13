@@ -2,11 +2,21 @@ class UpdateComponent extends Component {
     speed = 350
     canMove = true
     laserSpeed = 250
-    laserDamage = 10
+    laserDamage = 2
     
     start() {
         this.timeSinceLastLaser = 0
         this.laserBuffer = 0.25
+
+        // Power-Up stuff
+        this.powerType = ""
+        this.powerUpActive = false
+        this.powerUpTimer = 0
+        this.powerUpDuration = 5
+
+        this.playerDefaultMoveSpeed = this.speed
+        this.playerDefaultLaserSpeed = this.laserSpeed
+        this.playerDefaultDamage = this.laserDamage
 
         this.laserPool = GameObject.findGameObjectsWithTag("LaserPool")[0].getComponent(LaserPoolController)
     }
@@ -39,10 +49,45 @@ class UpdateComponent extends Component {
 
         Camera.main.transform.position = this.transform.position.clone()
 
+        
+        if (!this.powerUpActive) {
+            return
+        }
+
+        this.powerUpTimer += Time.deltaTime
+
+        if (this.powerType == "damage") {
+            this.laserDamage = 5
+        }
+
+        if (this.powerType == "speed") {
+            this.speed = 650
+            this.laserSpeed = 450
+        }
+
+        if (this.powerUpTimer >= this.powerUpDuration) {
+            this.deactivatePower()
+        }
+
         if(this.gameObject.getComponent(Health).health <= 0){
             this.gameObject.destroy()
             SceneManager.nextScene = GameOverScene
         }
+    }
+
+    activatePower(type) {
+        this.powerType = type
+        this.powerUpActive = true
+        this.powerUpTimer = 0
+    }
+
+    deactivatePower() {
+        this.powerUpActive = false
+        this.powerUpTimer = 0
+
+        this.laserDamage = this.playerDefaultDamage
+        this.speed = this.playerDefaultMoveSpeed
+        this.laserSpeed = this.playerDefaultLaserSpeed
     }
 
     fireLaser() {
@@ -57,5 +102,4 @@ class UpdateComponent extends Component {
             laser.transform.position = this.transform.position.clone()
         }
     }
-
 }

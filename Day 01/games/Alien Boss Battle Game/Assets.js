@@ -144,6 +144,22 @@ class Assets {
         new Vector2(-8, -8)
     ]
 
+    static sword = [
+        new Vector2(38, 38),
+        new Vector2(58, 14),
+        new Vector2(72, 8),
+        new Vector2(66, 22),
+        new Vector2(42, 42),
+        new Vector2(48, 46),
+        new Vector2(46, 54),
+        new Vector2(38, 44),
+        new Vector2(30, 54),
+        new Vector2(26, 50),
+        new Vector2(36, 42),
+        new Vector2(26, 34),
+        new Vector2(34, 32)
+    ]
+
     static square  = [
       new Vector2(1, 1),
       new Vector2(-1, 1),
