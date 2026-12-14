@@ -3,13 +3,13 @@ class EnemyController extends Component{
     xDirection = -1
 
     // Default vaules here
-    speed = 200
+    speed = 800
     shipCollisionDamage = 5
 
-    yRandomTimer = 0
-    yRandomInterval = Math.random() * 3 + 0.5
-    ySpeed = Math.random() * 160 + 20
-    yDirection = Math.random() < 0.5 ? 1 : -1
+    // yRandomTimer = 0
+    // yRandomInterval = Math.random() * 3 + 0.5
+    // ySpeed = Math.random() * 160 + 20
+    // yDirection = Math.random() < 0.5 ? 1 : -1
     
     // Laser attributes
     enemyLaserSpeed = 350
@@ -24,6 +24,14 @@ class EnemyController extends Component{
         this.laserBuffer = 0.5
         this.enemyLaserPool = GameObject.findGameObjectsWithTag("LaserPool")[0].getComponent(LaserPoolController)
 
+        this.active = false
+
+        const behaviorTree = new BehaviorTree
+
+        behaviorTree.root = new BTParallel([new BTMinionMove(), new BTMinionLaser(), new BTMinionDeath()])
+
+        this.gameObject.addComponent(behaviorTree)
+
     }
 
     update(){
@@ -31,40 +39,8 @@ class EnemyController extends Component{
             return
         }
         
-        this.timeSinceLastLaser += Time.deltaTime
-
-        this.transform.position.x += Time.deltaTime * this.speed * this.xDirection
-
-        this.yRandomTimer += Time.deltaTime
-        if (this.yRandomTimer >= this.yRandomInterval) {
-            this.yRandomTimer = 0
-
-            this.yDirection = Math.random() < 0.5 ? 1 : -1
-            this.ySpeed = Math.random() * 160 + 20
-            
-            this.yRandomInterval = Math.random() * 2 + 0.5
-        }
-
-        this.transform.position.y += Time.deltaTime * this.ySpeed * this.yDirection
-        
         if(this.transform.position.x < 0 || this.transform.position.y < 0 || this.transform.position.y > Globals.maxYcoordinate - 60){
-            //this.gameObject.destroy()
             this.pool.release(this.gameObject)
-        }
-
-        if(this.gameObject.getComponent(Health).health <= 0){
-            //this.gameObject.destroy()
-            this.pool.release(this.gameObject)
-
-            let pointObjects = GameObject.findGameObjectByType(Transform)
-                for (const pointObject of pointObjects) {
-                    pointObject.broadcastMessage("updatePoints", [5])
-                }
-            return
-        }
-
-        if (!this.stopLasers) {
-            this.fireEnemyLaser()
         }
     }
 
@@ -81,8 +57,7 @@ class EnemyController extends Component{
     }
 
     reset() {
-        let health = this.gameObject.getComponent(Health).health
-        health = 3
+        this.gameObject.getComponent(Health).health = 3
 
         this.active = false
         this.gameObject.layer = "inactive"

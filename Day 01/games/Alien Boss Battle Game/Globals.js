@@ -1,7 +1,7 @@
 class Globals {
     static points = 0
     
-    static bossMaxHealth = 500
+    static bossMaxHealth = 400
 
     static playerMaxHealth = 200
 

@@ -19,7 +19,7 @@ class OpeningScene extends Scene{
         this.instantiate(startGameInstruction)
 
         const bossIcon = new RectGameObject("Title Boss Icon", [], "UI")
-        bossIcon.addComponent(new Polygon(), {fillStyle: "DarkRed", points: Assets.alienBoss})
+        bossIcon.addComponent(new Polygon(), {fillStyle: "#B80000", points: Assets.alienBoss})
         bossIcon.transform.anchorMin = new Vector2(0.55, 0.4)
         bossIcon.transform.anchorMax = new Vector2(0.55, 0.4)
         bossIcon.transform.offsetLowerRight = new Vector2(3, 3)

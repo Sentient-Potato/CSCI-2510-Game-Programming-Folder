@@ -66,3 +66,26 @@ class BTParallel {
         this.children.forEach(c=>c.reset())
     }
 }
+
+class BTConditional {
+    constructor(conditional, behavior) {
+        this.conditional = conditional
+        this.behavior = behavior
+        this.reset()
+    }
+
+    update(gameObject) {
+        let result = this.conditional.update(gameObject)
+
+        if (result == BehaviorTree.SUCCEEDED) {
+            return this.behavior.update(gameObject)
+        }
+
+        return BehaviorTree.RUNNING
+    }
+
+    reset() {
+        this.conditional.reset()
+        this.behavior.reset()
+    }
+}

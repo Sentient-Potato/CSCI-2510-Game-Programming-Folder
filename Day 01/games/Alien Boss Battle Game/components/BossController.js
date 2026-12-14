@@ -13,7 +13,7 @@ class BossController extends Component {
     bossLaserDamage = 2
 
     // Debug statements
-    disableLasers = false
+    disableLasers = true
     disableMinions = false
 
     start() {
@@ -35,63 +35,22 @@ class BossController extends Component {
         if (this.disableMinions) {
             return
         }
+
+        this.BossBehaviorTree()
+
         const MINION_POOL_SIZE = 12
         this.minionPool = new ObjectPooler(() => {return this.createEnemyShip()}, MINION_POOL_SIZE)
     }
 
     update() { 
         this.timeSinceLastLaserMID += Time.deltaTime 
-
-        if(this.bossHealth <= 0) {
-            this.gameObject.destroy()
-            SceneManager.nextScene = WinningScene
-        }
             
-        this.transform.position.y += Time.deltaTime * this.bossSpeed * this.direction
+        // this.transform.position.y += Time.deltaTime * this.bossSpeed * this.direction
         if (this.transform.position.y > Globals.maxYcoordinate-400) 
             this.direction = -1
 
         if (this.transform.position.y < 0)
             this.direction = 1
-
-        if (this.disableLasers) {
-            return
-        }
-        else {
-
-            let bossHealthPercent = (this.bossHealth/Globals.bossMaxHealth) * 100
-            
-            if (bossHealthPercent <= 60) {
-                this.bossSpeed = 150
-                this.timeSinceLastLaserTOP += Time.deltaTime
-                this.timeSinceLastLaserBOT += Time.deltaTime
-                this.fireTopLaser()
-                this.fireBottomLaser()
-            }
-
-            if (bossHealthPercent <= 30) {
-                this.bossSpeed = 200
-                this.fireTopLaser()
-                this.fireMiddleLaser()
-                this.fireBottomLaser()
-            }
-
-            if (bossHealthPercent <= 0) {
-                return
-            }
-
-            else {
-                this.fireMiddleLaser()
-            }
-
-        }
-        
-        if (this.disableMinions) {
-            return
-        }
-        else {
-            this.summonMinion()
-        }
     }
 
     fireTopLaser() {
@@ -156,5 +115,28 @@ class BossController extends Component {
 
     createEnemyShip() {
         return instantiate(new EnemyShipGameObject(), new Vector2(-1075, -1075))
+    }
+    // Literally just here so I don't get confused with all the other bullshit I did up above
+    BossBehaviorTree() {
+        const behaviorTree = new BehaviorTree()
+
+        // AEUGH
+        const phaseOne = new BTParallel([new BTBossMove(100), new BTBossLaser(1)])
+
+        const phaseTwoParallel = new BTParallel([new BTBossMove(125), new BTBossLaser(2), new BTChangeColor("#9A0B0B")])
+        const phaseTwo = new BTConditional(new BTBossCheckHealth(0.7), phaseTwoParallel)
+
+        const phaseThreeParallel = new BTParallel([new BTBossMove(150), new BTBossLaser(3), new BTChangeColor("#7D0B0B")])
+        const phaseThree = new BTConditional(new BTBossCheckHealth(0.3), phaseThreeParallel) 
+
+        const bossDeath = new BTConditional(new BTBossCheckHealth(0), new BTBossDeath())
+
+
+        const finalSequence = new BTParallel([phaseOne, phaseTwo, phaseThree, bossDeath, new BTSummonMinion()])
+
+        behaviorTree.root = finalSequence
+
+
+        this.gameObject.addComponent(behaviorTree) 
     }
 }
