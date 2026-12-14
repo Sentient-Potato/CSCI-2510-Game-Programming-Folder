@@ -1,6 +1,6 @@
 class PowerUpSpawner extends Component{
     spawnTimer = 0
-    spawnBuffer = 9
+    spawnBuffer = 2
 
     start(){
         this.powerUpPool = GameObject.findGameObjectsWithTag("PowerUpPool")[0].getComponent(PowerUpPoolController)
@@ -28,7 +28,7 @@ class PowerUpSpawner extends Component{
         let randomPowerTypeINDEX = Math.floor(Math.random() * this.powerTypes.length)
         let randomPowerType = this.powerTypes[randomPowerTypeINDEX]
 
-        let x = Math.random() * (Globals.maxXcoordinate - 500) + 300
+        let x = Math.random() * (Globals.maxXcoordinate - 800) + 300
         let y = Math.random() * (Globals.maxYcoordinate - 100) + 50
 
         let position = new Vector2(x, y)
