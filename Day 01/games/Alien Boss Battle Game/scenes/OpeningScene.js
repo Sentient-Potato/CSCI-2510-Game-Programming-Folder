@@ -3,17 +3,25 @@ class OpeningScene extends Scene{
         super("#150421")
 
         const openingText = new RectGameObject("Opening Text", [], "UI")
-        openingText.addComponent(new TextLabel(), {text: "Alien Boss Battle", textAlign: "center", textBaseLine: "middle", font: "28px sans", fillStyle: "white"})
+        openingText.addComponent(new TextLabel(), {text: "Basic Alien Boss Battle", textAlign: "center", textBaseLine: "middle", font: "28px sans", fillStyle: "white"})
         openingText.transform.anchorMin = new Vector2(0.5, 0.25)
         openingText.transform.anchorMax = new Vector2(0.5, 0.25)
         openingText.transform.offsetLowerRight = new Vector2(3, 3)
         openingText.transform.useLetterBoxing = true
         this.instantiate(openingText)
 
+        const unnecessaryText = new RectGameObject("Unnecessary Text", [], "UI")
+        unnecessaryText.addComponent(new TextLabel(), {text: "So basic that it hurts", textAlign: "center", textBaseLine: "middle", font: "14px sans", fillStyle: "white"})
+        unnecessaryText.transform.anchorMin = new Vector2(0.5, 0.29)
+        unnecessaryText.transform.anchorMax = new Vector2(0.5, 0.29)
+        unnecessaryText.transform.offsetLowerRight = new Vector2(2, 2)
+        unnecessaryText.transform.useLetterBoxing = true
+        this.instantiate(unnecessaryText)
+
         const startGameInstruction = new RectGameObject("Start Game Instructions", [], "UI")
-        startGameInstruction.addComponent(new TextLabel(), {text: "Press [SPACE] to start", textAlign: "center", textBaseLine: "middle", font: "18px sans", fillStyle: "white"})
-        startGameInstruction.transform.anchorMin = new Vector2(0.5, 0.3)
-        startGameInstruction.transform.anchorMax = new Vector2(0.5, 0.3)
+        startGameInstruction.addComponent(new TextLabel(), {text: "Press [SPACE] to start", textAlign: "center", textBaseLine: "middle", font: "22px sans", fillStyle: "white"})
+        startGameInstruction.transform.anchorMin = new Vector2(0.5, 0.33)
+        startGameInstruction.transform.anchorMax = new Vector2(0.5, 0.33)
         startGameInstruction.transform.offsetLowerRight = new Vector2(2, 2)
         startGameInstruction.transform.useLetterBoxing = true
         this.instantiate(startGameInstruction)

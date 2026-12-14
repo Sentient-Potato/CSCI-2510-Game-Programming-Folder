@@ -4,7 +4,7 @@ class OpeningSceneController extends Component{
     }
     update(){
         if (Input.keysDownThisFrame.includes("Space")) {
-            SceneManager.nextScene = GenericLevel
+            SceneManager.nextScene = InstructionScene
         }
     }
 }

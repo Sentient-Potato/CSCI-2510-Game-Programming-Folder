@@ -2,7 +2,12 @@ class MultiLineTextLabel extends Component{
     fillStyle = "black"
     text = "[BLANK]"
     font = "10px arial"
-    maxWidth = 200
+
+    textAlign = "left" // Horizontal alignment: "center", "left", and "right"
+    textBaseline = "alphabetic" // Vertical alignment: "top", "hanging", "middle", "alphabetic", "ideographic", "bottom"
+    // Look at w3schools graphics canvas text alignment for visual reference
+
+    maxWidth = 340
 
     draw(ctx) {
         //let position = this.transform.position
@@ -12,6 +17,8 @@ class MultiLineTextLabel extends Component{
 
         ctx.fillStyle = this.fillStyle
         ctx.font = this.font
+        ctx.textAlign = this.textAlign
+        ctx.textBaseline = this.textBaseline
 
         //let measurement = ctx.measureText(this.text)
         let fontHeight = ctx.measureText("").fontBoundingBoxAscent + ctx.measureText("").fontBoundingBoxDescent 

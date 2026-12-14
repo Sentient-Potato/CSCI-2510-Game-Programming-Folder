@@ -5,14 +5,9 @@ class EnemyController extends Component{
     // Default vaules here
     speed = 800
     shipCollisionDamage = 5
-
-    // yRandomTimer = 0
-    // yRandomInterval = Math.random() * 3 + 0.5
-    // ySpeed = Math.random() * 160 + 20
-    // yDirection = Math.random() < 0.5 ? 1 : -1
     
     // Laser attributes
-    enemyLaserSpeed = 350
+    enemyLaserSpeed = 400
     enemyLaserDamage = 1
 
     // sort of a debug statement to stop enemies from firing lasers

@@ -4,7 +4,6 @@ class BossController extends Component {
     summonMinionTimer = 0
     summonMinionInterval = 3
 
-    minionSpeed = Math.random() * 160 + 120
     minionCollisionDamage = 5
     minionLaserInterval = 1.5
 
@@ -43,6 +42,7 @@ class BossController extends Component {
     }
 
     update() { 
+        this.minionSpeed = Math.random() * 260 + 120
         this.timeSinceLastLaserMID += Time.deltaTime 
             
         // this.transform.position.y += Time.deltaTime * this.bossSpeed * this.direction

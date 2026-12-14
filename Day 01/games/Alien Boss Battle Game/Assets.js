@@ -76,13 +76,6 @@ class Assets {
         new Vector2(60, 60)
     ]
 
-    static bossHealthBar = [
-        new Vector2(0, 0),
-        new Vector2(Globals.bossMaxHealth, 0),
-        new Vector2(Globals.bossMaxHealth, 25),
-        new Vector2(0, 25)
-    ]
-
     static heart = [
         new Vector2(0, 20),
         new Vector2(25, 0),
@@ -115,19 +108,6 @@ class Assets {
         new Vector2(20, 30),
         new Vector2(10, 30),
         new Vector2(10, 20),
-        new Vector2(0, 20)
-    ]
-
-    static shield = [
-        new Vector2(0, 0),
-        new Vector2(10, 5),
-        new Vector2(25, 0),
-        new Vector2(40, 5),
-        new Vector2(50, 0),
-        new Vector2(50, 20),
-        new Vector2(45, 40),
-        new Vector2(25, 60),
-        new Vector2(5, 40),
         new Vector2(0, 20)
     ]
 
@@ -165,37 +145,5 @@ class Assets {
       new Vector2(-1, 1),
       new Vector2(-1, -1),
       new Vector2(1, -1)
-    ]
-
-    static rectangle = [
-        new Vector2(0, 0),
-        new Vector2(1000, 0),
-        new Vector2(1000, 80),
-        new Vector2(0, 80)
-    ]
-
-    static skull = [
-        new Vector2(0, 16),
-        new Vector2(8, 4),
-        new Vector2(20, 0),
-        new Vector2(52, 0),
-        new Vector2(64, 4),
-        new Vector2(72, 16),
-        new Vector2(72, 48),
-        new Vector2(64, 56),
-        new Vector2(56, 60),
-        new Vector2(56, 76),
-        new Vector2(48, 80),
-        new Vector2(48, 68),
-        new Vector2(40, 68),
-        new Vector2(40, 80),
-        new Vector2(32, 80),
-        new Vector2(32, 68),
-        new Vector2(24, 68),
-        new Vector2(24, 80),
-        new Vector2(16, 76),
-        new Vector2(16, 60),
-        new Vector2(8, 56),
-        new Vector2(0, 48)
     ]
 }
