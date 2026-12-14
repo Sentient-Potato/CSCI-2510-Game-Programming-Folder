@@ -3,7 +3,7 @@ class Globals {
     
     static bossMaxHealth = 400
 
-    static playerMaxHealth = 200
+    static playerMaxHealth = 100
 
     static maxXcoordinate = 1920
     static maxYcoordinate = 980

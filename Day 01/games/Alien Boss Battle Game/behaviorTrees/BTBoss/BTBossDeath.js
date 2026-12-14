@@ -7,13 +7,6 @@ class BTBossDeath {
     }
 
     reset() {
-        
+
     }
 }
-
-/*
-        if(this.bossHealth <= 0) {
-            this.gameObject.destroy()
-            SceneManager.nextScene = WinningScene
-        }
-*/

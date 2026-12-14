@@ -38,6 +38,8 @@ class EnemyController extends Component{
         if (!this.active) {
             return
         }
+
+        this.timeSinceLastLaser += Time.deltaTime
         
         if(this.transform.position.x < 0 || this.transform.position.y < 0 || this.transform.position.y > Globals.maxYcoordinate - 60){
             this.pool.release(this.gameObject)

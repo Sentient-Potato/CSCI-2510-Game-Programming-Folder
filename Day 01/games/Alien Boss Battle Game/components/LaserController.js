@@ -17,7 +17,7 @@ class LaserController extends Component{
 
         this.transform.position.x += Time.deltaTime * this.speed * this.direction
 
-        if(this.transform.position.x > Globals.maxXcoordinate + 250 || this.transform.position.x < 90){
+        if(this.transform.position.x > Globals.maxXcoordinate - 15 || this.transform.position.x < 90){
             this.pool.release(this.gameObject)
         }
     }

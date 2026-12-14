@@ -18,21 +18,23 @@ class GameOverScene extends Scene{
         this.instantiate(restartGameInstructions)
 
         const skullIcon = new RectGameObject("Skull Base", [], "UI")
-        skullIcon.addComponent(new Polygon(), {fillStyle: "white", points: Assets.skull})
+        skullIcon.addComponent(new TextLabel(), {text: "💀", textAlign: "center", textBaseLine: "middle"})
         skullIcon.transform.useLetterBoxing = true
-        skullIcon.transform.anchorMin = new Vector2(0.43, 0.45)
-        skullIcon.transform.anchorMax = new Vector2(0.43, 0.45)
-        skullIcon.transform.offsetUpperLeft = new Vector2(-3, -3)
-        skullIcon.transform.offsetLowerRight = new Vector2(3, 3)
+        skullIcon.transform.anchorMin = new Vector2(0.48, 0.58)
+        skullIcon.transform.anchorMax = new Vector2(0.48, 0.58)
+        skullIcon.transform.offsetLowerRight = new Vector2(35, 35)
         this.instantiate(skullIcon)
+
+        const pointsText = new RectGameObject("Points Text", [], "UI")
+        pointsText.addComponent(new TextLabel(), {text: "Points Earned: " + Globals.points, textAlign: "center", textBaseLine: "middle", font: "20px sans", fillStyle: "white"})
+        pointsText.transform.useLetterBoxing = true
+        pointsText.transform.anchorMin = new Vector2(0.5, 0.73)
+        pointsText.transform.anchorMax = new Vector2(0.5, 0.73)
+        pointsText.transform.offsetLowerRight = new Vector2(2, 2)
+        this.instantiate(pointsText)
 
         const gameOverSceneController = new GameObject("Game Over Scene Controller", [], "UI")
         gameOverSceneController.addComponent(new GameOverSceneController())
         this.instantiate(gameOverSceneController)
-        
-        // const debugSceneController = new GameObject("DEBUG Scene Controller", [], "UI")
-        // debugSceneController.addComponent(new DEBUGController())
-        // this.instantiate(debugSceneController)
-        this.instantiate(new DEBUGGameObject())
     }
 }

@@ -68,11 +68,3 @@ class PowerUpController extends Component{
         }
     }
 }
-
-/*
-        if (this.targetTag == "MainShip") {
-            let gameObjects = GameObject.findGameObjectsWithTag("PlayerHealth")
-            for (const gameObject of gameObjects) {
-                gameObject.broadcastMessage("updatePlayerHealth", [this.damage])
-            }
-*/

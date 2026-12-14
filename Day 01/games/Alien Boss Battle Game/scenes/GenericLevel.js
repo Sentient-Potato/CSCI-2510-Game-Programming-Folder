@@ -39,26 +39,7 @@ class GenericLevel extends Scene {
         pointsGameObject.transform.anchorMax = new Vector2(0, 0)
         pointsGameObject.transform.offsetUpperLeft = new Vector2(65, 135)
         pointsGameObject.transform.offsetLowerRight = new Vector2(66.5, 136.5)
-
-        // const debugSceneController = new GameObject("DEBUG Scene Controller", [], "UI")
-        // debugSceneController.addComponent(new DEBUGController())
-        // this.instantiate(debugSceneController)
-        this.instantiate(new DEBUGGameObject())
     }
 }
-
-
-/*
-    const uiButton = this.instantiate(new UIButton())
-    uiButton.transform.anchorMin = new Vector2(1, 1)
-    uiButton.transform.anchorMax = new Vector2(1, 1)
-    uiButton.transform.offsetUpperLeft = new Vector2(-150, -150)
-    uiButton.transform.offsetLowerRight = new Vector2(-50, -50)
-
-    uiButton.transform.anchorMin = new Vector2(.5, 1)
-    uiButton.transform.anchorMax = new Vector2(.5, 1)
-    uiButton.transform.offsetUpperLeft = new Vector2(150, -150)
-    uiButton.transform.offsetLowerRight = new Vector2(250, -50)
-*/
 
 

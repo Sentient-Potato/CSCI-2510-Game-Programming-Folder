@@ -28,7 +28,7 @@ class PowerUpSpawner extends Component{
         let randomPowerTypeINDEX = Math.floor(Math.random() * this.powerTypes.length)
         let randomPowerType = this.powerTypes[randomPowerTypeINDEX]
 
-        let x = Math.random() * (Globals.maxXcoordinate - 500) + 200
+        let x = Math.random() * (Globals.maxXcoordinate - 600) + 200
         let y = Math.random() * (Globals.maxYcoordinate - 100) + 50
 
         let position = new Vector2(x, y)
