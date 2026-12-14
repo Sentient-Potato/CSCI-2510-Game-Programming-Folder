@@ -3,6 +3,7 @@ class UpdateComponent extends Component {
     canMove = true
     laserSpeed = 275
     laserDamage = 2
+    playerLaserColor = "pink"
     
     start() {
         this.timeSinceLastLaser = 0
@@ -12,7 +13,7 @@ class UpdateComponent extends Component {
         this.powerType = ""
         this.powerUpActive = false
         this.powerUpTimer = 0
-        this.powerUpDuration = 5
+        this.powerUpDuration = 4
 
         this.playerDefaultMoveSpeed = this.speed
         this.playerDefaultLaserSpeed = this.laserSpeed
@@ -59,6 +60,7 @@ class UpdateComponent extends Component {
         if (this.powerType == "damage") {
             this.laserDamage = 5
             this.laserSpeed = 300
+            this.gameObject.getComponent(Polygon).fillStyle = "DeepPink"
         }
 
         if (this.powerType == "speed") {
@@ -89,6 +91,7 @@ class UpdateComponent extends Component {
         this.laserDamage = this.playerDefaultDamage
         this.speed = this.playerDefaultMoveSpeed
         this.laserSpeed = this.playerDefaultLaserSpeed
+        this.gameObject.getComponent(Polygon).fillStyle = "pink"
     }
 
     fireLaser() {
