@@ -1,7 +1,7 @@
 class UpdateComponent extends Component {
     speed = 350
     canMove = true
-    laserSpeed = 250
+    laserSpeed = 275
     laserDamage = 2
     
     start() {
@@ -58,10 +58,11 @@ class UpdateComponent extends Component {
 
         if (this.powerType == "damage") {
             this.laserDamage = 5
+            this.laserSpeed = 300
         }
 
         if (this.powerType == "speed") {
-            this.speed = 650
+            this.speed = 550
             this.laserSpeed = 450
         }
 
