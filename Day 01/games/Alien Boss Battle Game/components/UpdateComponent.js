@@ -18,6 +18,7 @@ class UpdateComponent extends Component {
         this.playerDefaultMoveSpeed = this.speed
         this.playerDefaultLaserSpeed = this.laserSpeed
         this.playerDefaultDamage = this.laserDamage
+        this.defaultLaserBuffer = 0.25
 
         this.laserPool = GameObject.findGameObjectsWithTag("LaserPool")[0].getComponent(LaserPoolController)
     }
@@ -66,6 +67,7 @@ class UpdateComponent extends Component {
         if (this.powerType == "speed") {
             this.speed = 550
             this.laserSpeed = 450
+            this.laserBuffer = 0.15
         }
 
         if (this.powerUpTimer >= this.powerUpDuration) {
@@ -91,6 +93,7 @@ class UpdateComponent extends Component {
         this.laserDamage = this.playerDefaultDamage
         this.speed = this.playerDefaultMoveSpeed
         this.laserSpeed = this.playerDefaultLaserSpeed
+        this.laserBuffer = this.defaultLaserBuffer
         this.gameObject.getComponent(Polygon).fillStyle = "pink"
     }
 
